@@ -6,3 +6,4 @@ resources:
 - jenkins
 - zulip
 - taskd
+- falco
