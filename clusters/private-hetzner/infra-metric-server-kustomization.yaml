@@ -14,3 +14,5 @@ spec:
     name: flux-system
   path: ./infra/metric-server
   prune: true
+  dependsOn:
+    - name: infra-prometheus
