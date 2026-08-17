@@ -6,7 +6,7 @@ metadata:
 spec:
   databases:
     giteadb: gitea
-  enableLogicalBackup: false
+  enableLogicalBackup: true
   spiloRunAsGroup: 103
   spiloRunAsUser: 101
   spiloFSGroup: 103
