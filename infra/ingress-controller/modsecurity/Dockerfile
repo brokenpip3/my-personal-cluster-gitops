@@ -1,4 +1,4 @@
-ARG CONTROLLER=nginx/nginx-ingress:5.8.0
+ARG CONTROLLER=nginx/nginx-ingress:5.8.1
 ARG BUILDER=debian:trixie-slim
 ARG CRS=owasp/modsecurity-crs:4.30.0-nginx-202611190211@sha256:697812147e7eada5c668e9728c6439d4663476c69f68635d24fb7878aac0f26a
 FROM ${CRS} AS crs
