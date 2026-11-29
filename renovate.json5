@@ -28,6 +28,16 @@
   customManagers: [
     {
       customType: 'regex',
+      description: 'Track the ModSecurity connector source tag',
+      managerFilePatterns: [
+        '/^infra\\/ingress-controller\\/modsecurity\\/Dockerfile$/',
+      ],
+      matchStrings: [
+        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\r?\\nARG CONNECTOR_VERSION=(?<currentValue>v\\d+\\.\\d+\\.\\d+)',
+      ],
+    },
+    {
+      customType: 'regex',
       description: 'Match Helm values for non-standard yamls',
       managerFilePatterns: [
         '/infra/.+\\.ya?ml$/',
