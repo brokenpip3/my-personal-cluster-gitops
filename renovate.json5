@@ -28,6 +28,17 @@
   customManagers: [
     {
       customType: 'regex',
+      description: 'Refresh the pinned ModSecurity ingress image digest',
+      managerFilePatterns: [
+        '/^infra\\/ingress-controller\\/helm-nginxinc-ingress-controller\\.yaml$/',
+      ],
+      matchStrings: [
+        '# renovate: track-image-digest (?<currentValue>latest)\\r?\\n[ \\t]+repository: (?<depName>\\S+)\\r?\\n[ \\t]+digest: (?<currentDigest>sha256:[0-9a-f]{64})',
+      ],
+      datasourceTemplate: 'docker',
+    },
+    {
+      customType: 'regex',
       description: 'Track the ModSecurity connector source tag',
       managerFilePatterns: [
         '/^infra\\/ingress-controller\\/modsecurity\\/Dockerfile$/',

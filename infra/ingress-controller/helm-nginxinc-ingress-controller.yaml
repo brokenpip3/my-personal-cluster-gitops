@@ -32,12 +32,29 @@ spec:
         name: nginxinc
         namespace: ingress
       interval: 10m
-      version: "2.x.x"
+      version: "2.9.0"
   values:
     controller:
       name: nginxinc
       image:
-        repository: docker.io/nginx/nginx-ingress
+        # renovate: track-image-digest latest
+        repository: ghcr.io/brokenpip3/nginx-ingress-modsecurity
+        digest: sha256:00f0a25222ef3967d751e60e3a3d9f1eb846cf82006937d4c4474c13a62b9277
+      config:
+        entries:
+          main-snippets: |
+            load_module /usr/lib/nginx/modules/ngx_http_modsecurity_module.so;
+          http-snippets: |
+            modsecurity on;
+            modsecurity_rules_file /etc/nginx/modsecurity/rules.conf;
+      volumes:
+        - name: modsecurity-rules
+          secret:
+            secretName: nginxinc-modsecurity-rules
+      volumeMounts:
+        - name: modsecurity-rules
+          mountPath: /etc/nginx/modsecurity
+          readOnly: true
       kind: daemonset
       nginxplus: false
       enableSnippets: true
@@ -49,9 +66,6 @@ spec:
       appprotect:
         enable: false
       resources:
-        limits:
-          cpu: 500m
-          memory: 512Mi
         requests:
           cpu: 100m
           memory: 256Mi

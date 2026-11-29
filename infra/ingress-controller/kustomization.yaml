@@ -3,3 +3,10 @@ kind: Kustomization
 resources:
 - helm-nginxinc-ingress-controller.yaml
 - nginxinc-crds.yaml
+secretGenerator:
+- name: nginxinc-modsecurity-rules
+  namespace: ingress
+  files:
+  - modsecurity/rules.conf
+configurations:
+- kustomize-name-references.yaml
