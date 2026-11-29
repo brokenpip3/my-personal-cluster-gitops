@@ -7,7 +7,7 @@ metadata:
   name: my-repo
   namespace: jenkins
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app: my-repo

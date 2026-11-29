@@ -44,6 +44,15 @@ spec:
             args:
             - |
               set -e
+              endpoint_host=${MINIO_ENDPOINT#https://}
+              endpoint_host=${endpoint_host%%/*}
+              endpoint_host=${endpoint_host%:443}
+              service_addresses=$(getent ahostsv4 minio.minio.svc.cluster.local) || {
+                echo "Could not resolve the MinIO Service" >&2
+                exit 1
+              }
+              service_ip=${service_addresses%% *}
+              export MC_RESOLVE="$endpoint_host:443=$service_ip"
               mc alias set minio "$MINIO_ENDPOINT" "$MINIO_ACCESS_KEY" "$MINIO_SECRET_KEY"
               mc cp /backup/*.sql.gz minio/"$MINIO_BUCKET"/mariadb/grimmory/
               mc rm --recursive --force --older-than 14d minio/"$MINIO_BUCKET"/mariadb/grimmory/
