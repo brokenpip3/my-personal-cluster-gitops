@@ -1,0 +1,67 @@
+name: Publish ingress ModSecurity image
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * 1"
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish-ingress-modsecurity
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: infra/ingress-controller/modsecurity
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build and verify the image
+        run: |
+          docker build --pull --no-cache --platform linux/amd64 \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --tag nginx-ingress-modsecurity:candidate .
+          bash smoke.sh nginx-ingress-modsecurity:candidate
+      - name: Log in to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - name: Publish changed builds
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/nginx-ingress-modsecurity"
+          fingerprint=$(
+            {
+              sha256sum Dockerfile smoke.conf smoke.sh "$GITHUB_WORKSPACE/.github/workflows/publish-ingress-modsecurity.yaml"
+              docker run --pull=never --rm --network none --entrypoint sh nginx-ingress-modsecurity:candidate -ec '
+                dpkg-query -W | LC_ALL=C sort
+                cat /usr/share/modsecurity-build/packages
+                sha256sum /usr/sbin/nginx /usr/lib/nginx/modules/ngx_http_modsecurity_module.so
+              '
+            } | sha256sum | cut -d ' ' -f 1
+          )
+          tag="build-$fingerprint"
+          published=$(docker buildx imagetools inspect "$image:$tag" --format '{{json .Manifest}}' 2>/dev/null || true)
+          latest=$(docker buildx imagetools inspect "$image:latest" --format '{{json .Manifest}}' 2>/dev/null || true)
+          if [[ $EVENT_NAME == schedule && -n $published && $published == "$latest" ]]; then
+            echo "Latest already matches $tag"
+            exit 0
+          fi
+          if [[ -z $published ]]; then
+            docker tag nginx-ingress-modsecurity:candidate "$image:$tag"
+            docker push "$image:$tag"
+          fi
+          docker buildx imagetools create --prefer-index=false --tag "$image:latest" "$image:$tag"
+          printf 'Published `%s:%s` and `%s:latest`.\n' "$image" "$tag" "$image" >> "$GITHUB_STEP_SUMMARY"
