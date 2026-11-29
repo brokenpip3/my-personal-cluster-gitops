@@ -22,11 +22,11 @@ spec:
                 name: jenkins-k8s-operator
                 namespace: flux-system
             interval: 10m
-            version: '0.9.0-beta2'
+            version: '0.10.0-beta1'
     values:
       operator:
-        replicaCount: 1
-        image: quay.io/jenkins-kubernetes-operator/operator:ce17cbd
+        replicaCount: 0
+        image: quay.io/jenkins-kubernetes-operator/operator:v0.10.0-beta1
       jenkins:
         enabled: true
         namespace: jenkins

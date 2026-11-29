@@ -1,0 +1,7 @@
+nameReference:
+- kind: Secret
+  version: v1
+  fieldSpecs:
+  - kind: HelmRelease
+    group: helm.toolkit.fluxcd.io
+    path: spec/values/controller/volumes/secret/secretName
