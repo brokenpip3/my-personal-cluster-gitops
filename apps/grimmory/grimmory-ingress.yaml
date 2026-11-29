@@ -11,7 +11,7 @@ metadata:
         app: grimmory
 spec:
     rules:
-        - host: ENC[AES256_GCM,data:8x1K6UaMhgiB31vH26T482M6fk104g==,iv:cOhUIpTOEjLqp1VCAZG8qC3RHS6ms/GaanedYpyxkOk=,tag:TGZceO9zHvzBkopHLbNlFw==,type:str]
+        - host: ENC[AES256_GCM,data:UEmtswyaI/exHyt2hdA2N2EZ8Tr2+Q==,iv:Lcrkh0qVrHvIg6Z2fR+VoTOB+S4YMLCfFNRE2tHZoEI=,tag:4CUWmMTp66jKyhuFgWfeMA==,type:str]
           http:
             paths:
                 - path: /
@@ -23,30 +23,30 @@ spec:
                             number: 6060
     tls:
         - hosts:
-            - ENC[AES256_GCM,data:34lAgtcVhWkxFpXNuWUKq8p48eI+cg==,iv:+nVFKAOwqUp00V6QSyycCMrAfhzqAr2twuaWDKz+dQQ=,tag:qz/LnpuvN0pcnQKchnOK+A==,type:str]
+            - ENC[AES256_GCM,data:RqHs/X5dq+qgNie0twiemn8KIjq6iA==,iv:DxZPszAaRU5h3rpk175SkFfE88SVQ5GJynIrXEnFuxs=,tag:Wk/cRzuZeyYY4CEQOExenQ==,type:str]
           secretName: grimmory-tls
 sops:
-    lastmodified: "2026-08-17T21:43:50Z"
-    mac: ENC[AES256_GCM,data:ktPQN2L4WWG5Yuk0As1+xhmlsLN7CJ0jgkMnds9/2znnK/q644Tuaz+td8zvVjPMSBbb+a64c7vNUEQlntQ3sK9yFxUDIiysju3RcVMZrohF26Q6lY2a90xKJ+ARpIFQxdNrkI6NNDMtuEH6RsCKEZHy2EI1uFSQ8Gfb9fWeZLk=,iv:J2c4IEpB0vYrd2M62iK7aCdaDY98LMmyt0kJCbaetx0=,tag:UZdbZMAoi5XVwL8YP8iezQ==,type:str]
+    lastmodified: "2026-11-29T12:09:01Z"
+    mac: ENC[AES256_GCM,data:iLdL9eDXiWeFat1/fUEMrUKsZaqcb5xLNO7Aq0gaQkA9DxF8RFqb7dJnj6fZMg7OFe+0MLktM5PZrClhlsJFNHr6JSw3zQCLdnCE2wZ+SLAf+pCs2nMAq7mVNOBN7fW1tbARShMY5X/i1SjIs4FsC0+XpIL89nuNReXgS5sn0+g=,iv:i57HFqOnuN2u5Bz4xhg4wwVOnS9ddVVPSx9wDTs3/U8=,tag:mm0Y1PXacqWXD7P2mS+DiA==,type:str]
     pgp:
-        - created_at: "2026-08-17T21:43:50Z"
+        - created_at: "2026-11-29T12:09:01Z"
           enc: |-
             -----BEGIN PGP MESSAGE-----
 
-            hQIMAwP8FxNnerN5ARAAhaOVFF2nptdU+uq/0Jqmch6Ry7g4mJJ+bZTW2Hq09IYz
-            d5j/TPpR/pCr+lWM/NxrTmFGW8hIuFk3PSsvvP7tvpCUjwo0QFownNL7XQ5Lj8OU
-            Z9ybaohhV32MY9OSGvUoXBuX50RbY492wRuSMgKkHgSDqGvsWzshF0TRdW6t/57X
-            NYUAkVNl5ogHCmAZ64xZuzUop3iqpNdEe5KDTeC2+a4A86UEHGV1VN/WWF28M0jR
-            4iRiE8ZtRkisyJmkvWb5QUfCAz/0poIvWQnpNL188+rej+WBL5xza2A5Pko7hb9a
-            st6Mq6P0BkNVDGzRPyFvoyvJpENL5tPZT80mJQ4k3zsEDCwuzHPC6f1kkJ/N8Gzy
-            JFpSnfZ15YtQJVlSESk1InTd+y3yWB+kdFf4lw3cjV1eK2XFENc+4RH5SqbF36US
-            5jUCHcOpx9DXo9aEOUSRfkToFsxth00kJqyrIcvtzNqM96H5bKb3KyJLZ9ztyEwX
-            hMG4klmKNehb6sZ2I17hnrguw7htlQ61vQOLvgGOINSxJX9CU8qsKDl7/9TsoRe7
-            Ueg4n80FcAsbYj14G9O8G0amlDUxBbmUdy2AbqpoCtJkMuZoRPxb4m7xZNXVViQg
-            33kbFUSQdFrQ3YNaRNy35odblUoMz/vGn7LlaRI7bz1WgdtTF+5Ur8vCqehnsR/S
-            VgFJFbDoFsCwnWZzaOXNwzEE+h9LIenKeg/ev+eup9lpy11JBI6zU/1GgrmJtGA1
-            6gObS+3QtIf6fGycdttovOCZM0VoQYDM6IUjdyguSaK/pGIcZ25x
-            =4mA9
+            hQIMAwP8FxNnerN5ARAAhIQdhLXGdS6qj09VAJLuUyZsa0UWFaKf5BzxRIfgJwEO
+            fuzAonAxbk+SvON9JtG2DBBrlBJMxpTnxq8NSwR2JBjh9oRlha37veOx+Njeuquk
+            CmBRhXTl5zs7ijDMjwr/B9yi1X2gkvM9gdcL5Fm2DGnUlONT0KuX9GMxPlBb3YhR
+            JdHrt5AgGbHKiI43Rmq7TWvIi8LaPE+JPG85nuuOlm3UxxcdUz4GKFVerAxwSKkf
+            BYdMgK3Cur84YEn2qACXM+pQuHdOxQtIoENyOZsZyfywhl4UVZCJpfuZ8R5v8nP7
+            Zw+ucTdWvPbCLNTMI/vM6GiGl2RaDquPYVfsvx216lpoeAWx3j0vPkdEXXvSe76w
+            lWG9QumwMt/y9C1oeSddBFDUL1VHPEYQVfMcvYLFBBAguQl4n7FcRoIeTgWGlRlz
+            tVxZhoasiAtBsZQlQJPQFR2hi1QNwHtTXk/TuhAZTO7QtX53w2D7yZMiCd9Wyb4Z
+            6M2ZsqukTrqieCHnAauBHMOXwVGDtMIy1D5/m6xqRLs4N2uW6ydhuiOlTCIVRenF
+            mh0E0K5H6nf6TqaudiGT+KfBARFwqyYyeZ1PEfnHQkfRBZPM14Kc79wFUmdmREse
+            qrWcH3nC8mSstxqcw+zdi/vKnU8M42Ecu40W+FvIc7ut4NG0Tgnquc1bEF/X0AbS
+            UQHrLOGzLHMVJk2jCaXGJgtQkW6GPHh02EYH+OrflQjngjkcjV7TEUXZFXZwy+qr
+            KPOZmhQIWOn2DfOoFKJSCZ7qLsE6s1i5tuBEn8BCZVEx5Q==
+            =guNV
             -----END PGP MESSAGE-----
           fp: FEE43962AC34E28FB078EFA9F6C9CFE02626638C
     encrypted_regex: ^(host|hosts|dnsNames|nginx\.org/allowed-sources)$
