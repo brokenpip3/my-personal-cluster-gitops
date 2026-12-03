@@ -1,0 +1,40 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+    name: nfs-sc
+    namespace: kube-system
+spec:
+    interval: 10m
+    releaseName: nfs-sc
+    chart:
+        spec:
+            chart: nfs-subdir-external-provisioner
+            sourceRef:
+                kind: HelmRepository
+                name: kubernetes-sigs-nfs
+                namespace: flux-system
+            interval: 10m
+    values:
+        nfs:
+            path: /DATA/k8s/storage/gitops-nfs
+            server: ENC[AES256_GCM,data:8dlaiaVvQoj/draJxQ==,iv:QvNnvtSyLNrSnscoVxLtYg/6uABRwzCCnyf8w751Js8=,tag:tpnSgEYtSjg/qJrp4VRdrw==,type:str]
+        storageClass:
+            defaultClass: true
+            name: nfs-sc
+sops:
+    lastmodified: "2026-12-03T22:35:47Z"
+    mac: ENC[AES256_GCM,data:iioiz/7+Se8UTsADoolmP121mq5ZWlxmUDFLVFqL2lPvnAcX5+y1ud49Lf0sGm2cZDyz/M86NR8Pme3pDEoj81TThb1qSxAkH0aqFiUeNja1HCBKY0o2kRJUW/c28kduqYkyDiun41bXKQ9DwGxkmUrs01o9n+virZK5IEHAalU=,iv:YOGZ0Anhj/zDFQy91c6T0hV2KQ8X4GRv7/Yo2qIAnCo=,tag:53GW94/ywvco3OaKaRg1CA==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:47Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdAhTf9JQIV7wFf/IDZ8Wjytvld/fBwm6y6ZRy1CLCsoR0g
+            Rr3/1x6Ee4tYJwQZLnWpq5Rzxm4dxsB5846t76cjm4zSWAG4pwjfln6FYf3B7I9z
+            a/+aPe7zmBdH/ZbwEqnMKJP7+2ckF5nPCQ05FqaCse8V+yDjFCbwkVDicCjpdlb/
+            E6+S8Dg39ojfS9e6NtJSODe2GJNWtLu2d3c=
+            =O2Zp
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|configLogicalBackup|paths|dnsNames|channel|image)$
+    version: 3.11.0

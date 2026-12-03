@@ -1,0 +1,9 @@
+creation_rules:
+  - path_regex: apps/.+ingress.*\.yaml
+    encrypted_regex: ^(host|hosts|dnsNames|nginx\.org/allowed-sources)$
+    pgp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+  - path_regex: .*\.yaml
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|configLogicalBackup|paths|dnsNames|channel|image)$
+    pgp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+  - path_regex: .*\.conf
+    pgp: 4BC1661314DF3F20B10F9CADB5D65A311421364D

@@ -1,0 +1,53 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+    annotations:
+        kubernetes.io/ingress.class: nginxinc
+    name: gitea
+    namespace: gitea
+spec:
+    rules:
+        - host: ENC[AES256_GCM,data:/SFJZqHH9bcKLODOzXrmqsSYGVsc,iv:7k4FXYkb93foaHahvPo5uFzG86XLrUgzBhDKmHEGmuI=,tag:xAEYHS71xUxs1R/ZQb1KUw==,type:str]
+          http:
+            paths:
+                - backend:
+                    service:
+                        name: gitea-service
+                        port:
+                            number: 3000
+                  path: /
+                  pathType: ImplementationSpecific
+        - host: ENC[AES256_GCM,data:ZeG+IH33ASNkoFLylhd7aDqpaF4=,iv:QBPwxwceEM0LByY8SOSYSKR2EF9erYAH6qMZ4VVZlaU=,tag:U6lGK0XfvCVS9rYWHA8Cjg==,type:str]
+          http:
+            paths:
+                - backend:
+                    service:
+                        name: gitea-service
+                        port:
+                            number: 3000
+                  path: /
+                  pathType: ImplementationSpecific
+    tls:
+        - hosts:
+            - ENC[AES256_GCM,data:/7lg2GYhhd6UP/4+mqa2a+/YzftO,iv:XwlJEzTZTngEwZEFrQ1Fx+4kI9J06Qk8KQrtvxWp7Uc=,tag:OoQ7uHdc/FFRjGKF7ydetA==,type:str]
+          secretName: gitea-ingress-tls-cert
+        - hosts:
+            - ENC[AES256_GCM,data:aEB+Y9OfyDBIvVUERBTzqT4FODg=,iv:ZXlYQyXb/8vT/MHjmxa59S/4uZJgoGO1NOJbaqwtRXQ=,tag:nGdMBEypuATCP0IzJxpD+w==,type:str]
+          secretName: gitea-ingress-tls-cert
+sops:
+    lastmodified: "2026-12-03T22:35:30Z"
+    mac: ENC[AES256_GCM,data:UFOZqHP4w+lcf58/QM58OG8s6oyGoMLqrAP7rwyOCXGF3YDsMdtEechXtfr9WtjIPPq4Iwc91CpPXBWbaO13TQ2vatjDYWNKFU+isbMwkvZ1+2nY8U7JXYH8vjT7Xld9UqK+4ZlbbHv7fUNq3gXtnXC0MIv3r7lscyjR9x3ZGZw=,iv:nnXxqyYKV6RM7Z6eMUTnBTH1XG121Fl/o2KA9I8wxMQ=,tag:2VpKZ/R8NmRJAtv/3hdW5Q==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:30Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdAnXZRum2j28F6nxbmsw7ekPvswtkCOdhY1AgbO/IEYl0g
+            gP35Pz5ZmQy/UA8DEbgVa9ZDhAPpIu4OkRxgA1BlC8/SVgEUy9oVGI9IOOFhnFqL
+            CC3gOVseUZ+X0CIp+ZNtA6bozFD2JQCW49SW2YYeGLEDfFZgxHZkYZhe/YlENSLQ
+            x5PvHkSai6mqKhTPU9BsSfsSLne56Ed5
+            =E3Ue
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|dnsNames)$
+    version: 3.9.0

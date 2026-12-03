@@ -1,0 +1,41 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+    annotations:
+        kubernetes.io/ingress.class: nginxinc
+        cert-manager.io/cluster-issuer: letsencrypt-ovh
+    name: tss
+    namespace: tss
+spec:
+    rules:
+        - host: ENC[AES256_GCM,data:jf3nIOKYBK++hLvQFtxZ5M+nYZAM,iv:GEcxWUh60s6npDlFiHdZCoogpXEz7QrC/GOgGvTkXS4=,tag:tttugxjhX/09jlwRbX1ioA==,type:str]
+          http:
+            paths:
+                - backend:
+                    service:
+                        name: tss
+                        port:
+                            number: 8080
+                  path: /
+                  pathType: ImplementationSpecific
+    tls:
+        - hosts:
+            - ENC[AES256_GCM,data:iGxSxa/3qo5HwMXxA+8EuWx3dXAQ,iv:5xyRBPs9peh020cySL2ptF6xn2Gd/KCJb0PdWuxZPcU=,tag:GHB8Cr4GJgKjFjHvbgH5wQ==,type:str]
+          secretName: tss-ingress-tls-cert
+sops:
+    lastmodified: "2026-12-03T22:35:38Z"
+    mac: ENC[AES256_GCM,data:WpGM4uB5c61v/C1IlfQYC79FGZpDXwRaawEaGHqRy/o+9kOeb8bZfWN0JwZE0PhW9D7pp+Ty/mF40OG3wMsGZb88xTKpgAw7ZbCWYilGumg0csLkGjyalS207bKerGq9Aamo/NZ8biaxmz4dWnhkaGIIiFLRZZJZ4Dt/7AKuZFM=,iv:dPmcDwQKNWxzlWD1ZqY1NvY1ZrzXFDFpkxML39yCVLA=,tag:5Vn4r1/VwmmOqZ8FwTQQyg==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:38Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdApTmlP6png7K+A8OB3XJMhM7zm/BopkdFzUtO95hAgS4g
+            jjaZl4O4Fqj52+FDQ+L4T066VwGk8nAfrvPzvGukxx/SWAGQ8pO3g0lCj/uOzaFe
+            kTzqQ74y4eq5GL291kRIcffOLI7QTYEkLJ/YAiOawo5Hjgge5pyJ/xq0HVCp0OrK
+            +mNB++IMAn5LX1YQ7y7JDys9FnVJF28B5bM=
+            =mz3v
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(host|hosts|dnsNames)$
+    version: 3.11.0

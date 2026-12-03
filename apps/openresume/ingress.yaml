@@ -1,0 +1,43 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+    annotations:
+        cert-manager.io/cluster-issuer: letsencrypt-ovh
+        kubernetes.io/ingress.class: nginxinc
+    labels:
+        app: open-resume
+    name: open-resume
+    namespace: open-resume
+spec:
+    rules:
+        - host: ENC[AES256_GCM,data:oGrFnDZdth0QmzRY95remz5yxhk=,iv:kVPQijRu6lpd2zwidxd52lE2dRtWDivLaR+QzQa9yR4=,tag:EbmFVbjAFPlVaQi30tzP8w==,type:str]
+          http:
+            paths:
+                - backend:
+                    service:
+                        name: http
+                        port:
+                            number: 3000
+                  path: /
+                  pathType: Prefix
+    tls:
+        - hosts:
+            - ENC[AES256_GCM,data:kBVdRKZ7QY4v3CQ38Nib6CljTbY=,iv:bkMxob2FKOIt4h55VNxXpopqpKzfBWLh9nOGfvKvch8=,tag:PH64/Cm33cTrENVvO89J/g==,type:str]
+          secretName: open-resume-tls
+sops:
+    lastmodified: "2026-12-03T22:35:38Z"
+    mac: ENC[AES256_GCM,data:Zw3u0dp+R+/wBzc5HyGaI2Tsfcx/F7oQ2YjK1cnjabmRwonqY6+Wo8VgfZBvDEQqLIrB8WR/Cr0GsmHyHCNUliLOHSDAqFm40ypDMtXwkbR6HVELa2pBPId5g+Ckuy8t2zzyWslceSYLOpAsJuP6gLrM+Jq2S7p+2qq9KjGDlOk=,iv:rWA3ShAEJaMxybrLCgV0TOSbAUYYPW3wJ7yPsQq+Z5c=,tag:OyjdZe4lBqco1OguFFbCqg==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:37Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdACC/+YQqO1Glb9nhe5GgvJ/m+/Y3Xk4h7VvUm8p0axAcg
+            PbHg7tlh1QfgLCGKxjl1jrN33pm+vt7HcvZcopA7GuLSWAHwtmEQK8y0TW+2KPfa
+            i1f/otOCXcraoWQHI77GNMZ8Tjdp6HbCKq8wy2uI8gk0RTKpx+Ed/fBI+gY23VaV
+            kRJ9usvPK1o6EAe64Fzl5x9gyprSPOEguuI=
+            =r/TX
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|dnsNames)$
+    version: 3.9.0

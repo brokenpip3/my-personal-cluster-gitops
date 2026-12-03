@@ -1,0 +1,53 @@
+apiVersion: notification.toolkit.fluxcd.io/v1beta3
+kind: Provider
+metadata:
+    name: telegram-notification-provider
+    namespace: flux-system
+spec:
+    type: telegram
+    channel: ENC[AES256_GCM,data:0NgnSAyNehdW3C5DTMk=,iv:2txME5gOgcHYZ4i+AS7x3u+4C5qrzFdym1KCQmIxlTw=,tag:nKWbAf/qEFR5iyurGKB3tQ==,type:str]
+    secretRef:
+        name: telegram-notification-provider-cfg
+sops:
+    lastmodified: "2026-12-03T22:35:48Z"
+    mac: ENC[AES256_GCM,data:BAzl4kvQfNd3fncPzw77073JxTxZzccFYKUwXip9C5DNyjYt1rvV3tR+If8i2nO1EU0JUhZQ5XVhwMqUVh4cDiqIsceFdgCt8hZ488femk5ggNn3vrnmDLvJzYBJc7eRsjMAM4KQoHY0Y9r/UGYCbpCajqJazpJ+Up6Mg5Asubk=,iv:SkFp6skitR2ejtCwKL7buGfndogPJQYNdwLyNCLhOyQ=,tag:aZGBHcPF8rIUxOIw8GL4qA==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:47Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdA/UF10rwq50rK8RAeeQlwhXGXSoa2ue522a9yTthMf00g
+            hi+1qDiaba8QLU2VD7Jhu1BD/V1oKhzOfsov+CroyrXSWAE4ZqYspcEMPm29atAD
+            0kQpELmcTMcLIu9JFfNgc/LTdZzCCjqzQeEyIUknv64lPRhgcmGsKKpHm3JOVMjT
+            0eTnRPszB6kK2/LXIbnrxWyfKL+86ePBg5w=
+            =6Def
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|configLogicalBackup|paths|dnsNames|channel|image)$
+    version: 3.11.0
+---
+apiVersion: v1
+stringData:
+    address: ENC[AES256_GCM,data:Y+LXNWxb425e0C4iuK50qCH7726dQR8b,iv:IsoplzRCDC14s3510uh8NIEQcKWoP1hAcG6DxcNjjCc=,tag:bxmqPaL5jzeCPB4AN8TyzQ==,type:str]
+    token: ENC[AES256_GCM,data:8yvG2dRWlWZc8hfWNO7+W/A+Yq0PyH9wByyKJFC3GbRdwGhgJOTFqMJACFZfzA==,iv:KsyiOxVCzOxfk3In7lq0qZe6qw1Z1ZLrJ/Sk9JCWHw0=,tag:C7SfB29z+ae9p0/ZjtE3jg==,type:str]
+kind: Secret
+metadata:
+    name: telegram-notification-provider-cfg
+    namespace: flux-system
+sops:
+    lastmodified: "2026-12-03T22:35:48Z"
+    mac: ENC[AES256_GCM,data:BAzl4kvQfNd3fncPzw77073JxTxZzccFYKUwXip9C5DNyjYt1rvV3tR+If8i2nO1EU0JUhZQ5XVhwMqUVh4cDiqIsceFdgCt8hZ488femk5ggNn3vrnmDLvJzYBJc7eRsjMAM4KQoHY0Y9r/UGYCbpCajqJazpJ+Up6Mg5Asubk=,iv:SkFp6skitR2ejtCwKL7buGfndogPJQYNdwLyNCLhOyQ=,tag:aZGBHcPF8rIUxOIw8GL4qA==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:47Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdA/UF10rwq50rK8RAeeQlwhXGXSoa2ue522a9yTthMf00g
+            hi+1qDiaba8QLU2VD7Jhu1BD/V1oKhzOfsov+CroyrXSWAE4ZqYspcEMPm29atAD
+            0kQpELmcTMcLIu9JFfNgc/LTdZzCCjqzQeEyIUknv64lPRhgcmGsKKpHm3JOVMjT
+            0eTnRPszB6kK2/LXIbnrxWyfKL+86ePBg5w=
+            =6Def
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|configLogicalBackup|paths|dnsNames|channel|image)$
+    version: 3.11.0

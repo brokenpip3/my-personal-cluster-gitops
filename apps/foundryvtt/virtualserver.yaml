@@ -1,0 +1,38 @@
+apiVersion: k8s.nginx.org/v1
+kind: VirtualServer
+metadata:
+    name: foundryvtt
+    namespace: foundryvtt
+    labels:
+        app: foundryvtt
+spec:
+    host: ENC[AES256_GCM,data:Abk3NFX2vqg8/pUyX2fREpJhC0v0ozzWpJVmxA==,iv:bx7VEq1CIG+F5aiIFdIdcu/h6OXQObRmyOnK5Rj/dWQ=,tag:vxihNdzdt47fbNnvt5imZw==,type:str]
+    tls:
+        secret: foundryvtt-tls
+    upstreams:
+        - name: outpost
+          service: ak-outpost-foundryvtt-outpost
+          port: 9000
+    routes:
+        - path: /outpost.goauthentik.io
+          action:
+            pass: outpost
+        - path: /
+          route: foundryvtt-vsroute
+sops:
+    lastmodified: "2026-12-03T22:35:28Z"
+    mac: ENC[AES256_GCM,data:Wo9Rn5t340oJKcX+MpJ1K9f4tH05K+jNpHMuEN0n3Tfp4IlqnYeA7m1PfVciW0F7Js5TSwoluTjRyPCp3Vgpx3Q3hYPeapVPnMAvcrZHQXpuC+BEQrRcL+xx7qv4H4w2W4qRbuXR3HvFWnBI/JqLmsvf+ArAT7Og7XmoTuSoGmw=,iv:6g0VAz5dMyMgtu4ySzgV3TijNzSqJF83dHIW0CCD5hA=,tag:6/yoWSqjF0P6YQl55rQK2A==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:28Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdAAr5VL3UN4OIlHwLQGQQWELDg9dhHzR/hjGMOt4WZs04g
+            wHaMg0Ry6etYGSeDbyXP5dkR9j4G6glWbrk5DM+xICHSVgH5OPAtNHBqDP6IcyVv
+            nwLFhK/rYOBkZjqatgj5a6UhBk5LQmYh7wJg7Qz3DCifj+twuvzarcWGzIbSMDTN
+            xrRw0e08FUep/mOm3vVFCufLLoUqS2Z1
+            =KalG
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|configLogicalBackup|paths|dnsNames|channel|image)$
+    version: 3.11.0

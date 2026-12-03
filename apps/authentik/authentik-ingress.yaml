@@ -1,0 +1,43 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+    annotations:
+        kubernetes.io/ingress.class: nginxinc
+        cert-manager.io/cluster-issuer: letsencrypt-ovh
+    name: authentik
+    namespace: authentik
+    labels:
+        app: authentik
+spec:
+    rules:
+        - host: ENC[AES256_GCM,data:KATSW6zhT0Ogs04YaC3SxAWfA1PDwA==,iv:Ej4cR2lCLlf6HmyO2c59Ymc395yQsVsGaQu9j98cZUg=,tag:WfwtnK5/Bi50AGSjs2fbVw==,type:str]
+          http:
+            paths:
+                - backend:
+                    service:
+                        name: authentik-server
+                        port:
+                            number: 80
+                  path: /
+                  pathType: Prefix
+    tls:
+        - hosts:
+            - ENC[AES256_GCM,data:+DzQH7hdpf/S6iIRPVZ9LnF57CifkQ==,iv:bc+SeAVuBQ9+JBx01K5n47cCJoRpXKa1Xy8UQnzc208=,tag:YPEhnlv1kVuY+yM8jrnj1A==,type:str]
+          secretName: authentik-tls
+sops:
+    lastmodified: "2026-12-03T22:35:26Z"
+    mac: ENC[AES256_GCM,data:6nk1iB588Q8Zumvg9n4oOZFIIqx0nrZMcxT3RPf0ztPm+a8PG6SbpF6oM9H7KsmlI2vDbpslcz/JTo5Ahq9ygCgjWKslbved71mlqTBSqz4rNkY0scXmhuhlPlx1LPegBWCM6yBoliCfUAkRSdUHKAn34JMsQTDX+GMF92/KFv4=,iv:hatCap9M03iPNK42G86NEMKynbasSSd3FW7u5UGSLdo=,tag:HsmTWRr6sT7wYRZJsQ20Xw==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:22Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdA5yrJgl77lip9WPBvmcmC20AhSGLzJCmllhKefeLZvB4g
+            cpxSAFMvcsQkgFAiDy8tFoQVGqzJ00hzc/sIca133D/SWAGZlRLU8UWDyLQx8vi3
+            JmzKevVkV7MWO8VQ72cmVvOW13Vtj88kjQs+ymD6alZCPbU8/YHJnVDUiSdnCUlX
+            yzYTUl2Ot/k5YUf6ANUDRzrv+moQD7mAYD0=
+            =Zmg3
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(host|hosts|dnsNames|nginx\.org/allowed-sources)$
+    version: 3.11.0

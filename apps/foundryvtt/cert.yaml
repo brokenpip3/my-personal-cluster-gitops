@@ -1,0 +1,29 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+    name: foundryvtt-tls
+    namespace: foundryvtt
+spec:
+    dnsNames:
+        - ENC[AES256_GCM,data:o1XWfzTyxhghnGWtjWDk93vmLeRhr24uOLdvmQ==,iv:WHvhUFM7SbvmEpQG4fIbAfqrp13FUYdpQ60jSUSYo5Y=,tag:tstM4cftc8NibaBLyh9AWg==,type:str]
+    issuerRef:
+        name: letsencrypt-ovh
+        kind: ClusterIssuer
+    secretName: foundryvtt-tls
+sops:
+    lastmodified: "2026-12-03T22:35:28Z"
+    mac: ENC[AES256_GCM,data:kKgruq1zQDI8TcUdkd1RxHGhOsN6Dd9mV0zQso2g/l99TK8fdtW/CviEbm0mbOf8ZtVdWzB28v3yPgAlnhyX7Bstu1cI4k3WGsKqyHU9kIT1YyjLwuRTqQ2u0FFvFeAa9mhCzn/9HIenxvWfmKTCfroCkFthACqwR0WYNYtrDF8=,iv:zGQ7Ewd5uAVi3dN02GRmjcDV9HMGia/J3SmWOmZJFAo=,tag:MMgeISqa7nBOwlt+i9ZlzA==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:28Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdALPzsehogB1zYmmstjrQhmRyFpPkzr0fQIdA/ZkfdhRAg
+            QtJ2vLpNC/kYL86XSrooUgXm/k1uUogL50zjBwC/ePDSWAFXfBGOSTPPspKM1OWx
+            iQrB/O7fgcUFff11x6utcWrjEAUasX8th0f5pu8c/x4JimclgJRZYofwQocZGAEU
+            7Sk9Y1pwDmIDV9GiKlHC0l+DqiXaKZQRfpw=
+            =wJg8
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|configLogicalBackup|paths|dnsNames|channel|image)$
+    version: 3.11.0

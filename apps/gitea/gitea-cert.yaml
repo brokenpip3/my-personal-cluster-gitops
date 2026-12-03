@@ -1,0 +1,30 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+    name: gitea-ingress
+    namespace: gitea
+spec:
+    dnsNames:
+        - ENC[AES256_GCM,data:9aL4xiv8I/75ATpdsnS3ZkGSImfu,iv:HXDk/VJXnbV4m+32IzPlhXIlZHsiqXV3xmSN+QVMV+A=,tag:00oC7gUKUtHPFHnONoOA1A==,type:str]
+        - ENC[AES256_GCM,data:9gYJ5vAwfCNWo6MI4mBWIbidJiw=,iv:/dsAxAs3jgxnUu9OTq0tkv+bTz3uPbKJ9YgOA3OeeXM=,tag:LuMUXGvY1QDZLPngDIRR/A==,type:str]
+    issuerRef:
+        name: letsencrypt-ovh
+        kind: ClusterIssuer
+    secretName: gitea-ingress-tls-cert
+sops:
+    lastmodified: "2026-12-03T22:35:29Z"
+    mac: ENC[AES256_GCM,data:Ozii0CnCguR7HWgK0654Gt/fxR0Z5SmzIQx/ghWY06/Qt6lnkWC0jiduNCpbGwzoecH4TbYZ1ZfQwMhkJbMX1nMAhKQ+ef5dZoM7BAGWAWBJDKFBfSB974Yabz38O8KMQ6GzxTBbOVZU0GHQFV7QhYKdOBCX0xxTC2EqzuEWuN0=,iv:LdYVKbuAcYalYf39jtr8PzX2cOSVgCzzZjBtaRXJPro=,tag:FpbrYizktlHSeQlXP/gOag==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:29Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdAk2DL3m+A4/soTn6ViZ/ELLW7Hvpx1ITN/8zaYLk+LiYg
+            jnIwgXxbXYoAJ6GeVVt6xvWIZv280QW1wkPpd6wYZpjSWAFQJbmPJ70MTppoeChV
+            yqZ0kMwMc3cHwbcVTQgKC5mLZMa1HsTPBztYYL0OpzJEu8PTy5x1oVpfOnoMYwiW
+            0eEKfW0UO6poC2EG7bta/8D2qMisyBQ95uQ=
+            =QlEl
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|dnsNames)$
+    version: 3.7.1

@@ -1,0 +1,56 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+    name: ingress-minio
+    namespace: minio
+    annotations:
+        nginx.org/ssl-services: minio
+        nginx.org/client-max-body-size: 0m
+        nginx.org/rewrites: serviceName=minio rewrite=/
+        nginx.org/allowed-sources: ENC[AES256_GCM,data:nA54DxCTi0A4bgcVz3QJeb9t9A9NT6f+1zXGxu8=,iv:Y7SlOcEdlm0eAoE8glaizk31mmCvj0Y5QzL10UlGv+c=,tag:RoKPkrVpuhMVJnVcDlCxeA==,type:str]
+spec:
+    tls:
+        - hosts:
+            - ENC[AES256_GCM,data:F87d4DIFx/WHTsbSg4Mg+HDdk48=,iv:B2Y5Me8lHKKFbTFU3uv9bvf/Kl+sWjwXqdYb9CWcb9k=,tag:PeiivfTivu1ws1iufrigQA==,type:str]
+          secretName: minio-tenant-s3-cert
+        - hosts:
+            - ENC[AES256_GCM,data:hN8T+Q298OkonrhMy58/6w+UL2nQxeF97CNS,iv:QUAKKhDTcbHXWG+OhB82nQQ/ZZUi29R766Zr67dg+Bw=,tag:8FCZ+UAbtl/BRWtGrLWWBQ==,type:str]
+          secretName: minio-tenant-s3-cert
+    rules:
+        - host: ENC[AES256_GCM,data:F2z0Ion8EYdFMMJBOcfH94rQ6PE=,iv:XdF9GhAZS/4cmu6rudRlAT9IhHWdftiU7FMsw5/dTA4=,tag:oVZ0TeUiniM+Y7JJF2bMJA==,type:str]
+          http:
+            paths:
+                - path: /
+                  pathType: Prefix
+                  backend:
+                    service:
+                        name: minio
+                        port:
+                            name: https-minio
+        - host: ENC[AES256_GCM,data:XVuEfrnKUmb8/LxVv1ZX31NeBEhy5w4vOkL8,iv:TbxajTM3sNW2jTiK9o45iK7EPcevkTQbjMVyKsIyER8=,tag:5a16mjXzo3i0trW8hd4bwg==,type:str]
+          http:
+            paths:
+                - path: /
+                  pathType: Prefix
+                  backend:
+                    service:
+                        name: minio
+                        port:
+                            name: https-minio
+sops:
+    lastmodified: "2026-12-03T22:35:36Z"
+    mac: ENC[AES256_GCM,data:oHFW2KMixHz5k84+IJswWyLO0kLORj46unXqC3C2mSM9QalH/1TchRabNtQIiy8ee2F0RV+p7OorSsVfhD8AsbHk7WxEUWj2cip9OSPsPXVv/vxxZsLFGAoNe1w4tBbqEA3NULgxOkOmz/q8m1dpkKYJVfTGVtnMMAllWadA/B8=,iv:C5cbo72NPn1Wdq/hQfqJDcDvKO2jA8oQDSeSsD9KCfI=,tag:dal1DqPGwI5Tr+gHe9vmXQ==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:36Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdAUPBOQuzEMeTf9Wp+L6tC/SLraiPgQ0R4Z5CnRte1XhMg
+            3MVBGRke3XOV3NkFFjZm1IQ6VQcWuRNGx8Ra+Tn7awDSWAE4stuFValI9WGTYgHW
+            a3b4z5ZugTkMyf8s2XmUrR5D3hFn2flNiKQ/h5BfPprDffWFudKeXUFpuHMah2rc
+            LSTGdSfGVSeI5dzc9tzfJPv9kUjw6iz58a8=
+            =VweE
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(host|hosts|dnsNames|nginx\.org/allowed-sources)$
+    version: 3.11.0

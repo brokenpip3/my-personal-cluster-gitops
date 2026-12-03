@@ -1,0 +1,51 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+    name: jenkins
+    namespace: jenkins
+    annotations:
+        kubernetes.io/ingress.class: nginxinc
+        nginx.org/websocket-services: jenkins-operator-http-jenkins
+        cert-manager.io/cluster-issuer: letsencrypt-ovh
+    labels:
+        app: jenkins
+spec:
+    rules:
+        - host: ENC[AES256_GCM,data:+l/bkgQycrguLs8pRWYvfosWNERweA==,iv:jTKnga7B/EU6TiZ4vTVqT2xKLbH1VgOmBtqLeyW/w0Y=,tag:0qNLkZXc3TsFjZvP3q/ysA==,type:str]
+          http:
+            paths:
+                - backend:
+                    service:
+                        name: jenkins-operator-http-jenkins
+                        port:
+                            number: 8080
+                  path: /
+                  pathType: Prefix
+                - backend:
+                    service:
+                        name: not-exist
+                        port:
+                            number: 8080
+                  path: /prometheus/
+                  pathType: Prefix
+    tls:
+        - hosts:
+            - ENC[AES256_GCM,data:1N8W4mOq8blXSQzEQE8gYeUYwe+BgA==,iv:V+cCDUfA1un5tBW4yZ8+FNyB3TXVL9Zpw0a6MTiDIdE=,tag:6x3h1z/LSM74Oklllc51cA==,type:str]
+          secretName: jenkins-tls
+sops:
+    lastmodified: "2026-12-03T22:35:34Z"
+    mac: ENC[AES256_GCM,data:Op2gEZBETDisBEZ31L/Ut272455AWvhg0up8oGPPGTYMoPqMelnAZuCRPrnwURkpx7vIqr7ZolwU3vKk3cgoMyPxPQ5qc1HAYwW72xXRTiGKsD6jad/+jHYy9T9zRQRaHeszD9brSCWxvLwAR4ZIKrVOcNveZr1/n9SrbuFXzYY=,iv:N9ob/ZK1eAwe1dSr0R4CHsYVkVGP8L8yxt+L7Rf6XRo=,tag:dNJl96jtWbxnGJTdmwE9Vw==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:34Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdA4IovvBUbqDTUTiIQS2v3Bhp6dHjqaszbHTMdHuaClTMg
+            dQxab/JmXhxnS7/BBDoi5dfiuBM2ANGdO+w7kFBMiVjSWAH+tCEaUrj8hMS3/p9K
+            t2kVreM33T/rNWScGBCdtIFb/A4l8M4xmYC/UCBb6yVuj0V7/BPLWhFDdzq8SBCk
+            txrNzyt4l4cfoM9zE/had22iBVhr21P2924=
+            =67Xt
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|dnsNames)$
+    version: 3.9.0

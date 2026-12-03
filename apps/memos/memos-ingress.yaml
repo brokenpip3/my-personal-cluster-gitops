@@ -1,0 +1,43 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+    name: memos
+    namespace: memos
+    annotations:
+        kubernetes.io/ingress.class: nginxinc
+        cert-manager.io/cluster-issuer: letsencrypt-ovh
+    labels:
+        app: memos
+spec:
+    rules:
+        - host: ENC[AES256_GCM,data:1dq/R+coKzx8L2FEDhKX8kUw4TEpOtI=,iv:XgXJxQmgXGDf/mfBsmj9ua8p+Q7D94xNNrCqcBCNHUQ=,tag:IZ2ufUW8tSqr1iIKktyPTA==,type:str]
+          http:
+            paths:
+                - backend:
+                    service:
+                        name: memos
+                        port:
+                            number: 5230
+                  path: /
+                  pathType: Prefix
+    tls:
+        - hosts:
+            - ENC[AES256_GCM,data:7DYOMNkB+uosJTBzpQHr4y2wGSDGw9E=,iv:/fIzSIXGE0AAc2224BpBFvmmt0voXAROdTTs5JJ+G6c=,tag:+QqeNN97J4NhZ/rXbdXLXA==,type:str]
+          secretName: memos-tls
+sops:
+    lastmodified: "2026-12-03T22:35:35Z"
+    mac: ENC[AES256_GCM,data:Egq3a0JPEaPC01ZDNBlTebDJZ/AFHGwIrL3VWLX2lEq5HVWf0gTR5GfN3q27lXCfG1eSqv6gqHMnktty1Oo1dHhM7rFjGZ9P2Cav14Q/SWJ0nW/f2yRMAB6xaRJ7kB/jo/SpgE7deuIoNFsurbmfyUNQ/3/QSMtsDpsFhs40AaE=,iv:3qVBTqPliQpXzs6iOaEpZwPK9ESxBxztwJsNC44uz3A=,tag:bxzvUwBuWxKXORAWc0EZsQ==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:35Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdAGwyN5lYOnA/uoBJCLfnY7vwX3LguDnp038BNjhh9FVIg
+            snot6+iP262FuzZFJLZ8CgSPMtMS84MJXDW/5qPnuw3SWAFA8gTgVKqSAsZP8IwN
+            5kF7FP5Ce1QoSLbNJkjE6AutLYcimcVZ906S5+yfZ1vmFfFhmjrPG2XmaEPy7Q46
+            p/1jfvkPm0fpiv3DdTRBAivi9Sskoaq4hwQ=
+            =2RbJ
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|dnsNames)$
+    version: 3.9.0

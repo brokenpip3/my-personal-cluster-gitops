@@ -1,0 +1,43 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+    annotations:
+        cert-manager.io/cluster-issuer: letsencrypt-ovh
+        kubernetes.io/ingress.class: nginxinc
+    labels:
+        app: ublock-list
+    name: ublock-list-ingress
+    namespace: ublock-list
+spec:
+    rules:
+        - host: ENC[AES256_GCM,data:0m96bDYHVOjL/YmD6RUC1Ob9+dAWwFcnGJokEQ==,iv:PzOOh7uf46krcCSNx2tpe8sweA5D++Hb1bIPEkaJx5A=,tag:dUKOLhgTax1leCsiNtllbw==,type:str]
+          http:
+            paths:
+                - backend:
+                    service:
+                        name: ublock-list
+                        port:
+                            number: 8080
+                  path: /
+                  pathType: Prefix
+    tls:
+        - hosts:
+            - ENC[AES256_GCM,data:D6aJj8WBlzLhQ1mZeqPfVfrnXasG24L4tYEpCg==,iv:9ZtL8pTgPT5V4lZw/Jk0kLAbOeRQbyFkn/FfXr20eXE=,tag:QBhV+93Dho7X1RP0hSD4Dg==,type:str]
+          secretName: ublocklist-tls
+sops:
+    lastmodified: "2026-12-03T22:35:41Z"
+    mac: ENC[AES256_GCM,data:c9IXjXntsxYHE3hiKt/fUKLac0IcEGps3lty2PqrydrrCvBMEm7yWII5nvvCAvyGX/ySVTWtVfYp/ehSNQgtdxSTemMjP8K+RlhcYmdlztcWE1CVkueZfVMGZsmnImxV1WW5vt7pSIs6ezg5io6SR8HEx+1TfaenoUGmSsFg0JU=,iv:R7LFpzksVFXGEuX3qlmJPRDEZPlElDOf4etZHdwfKy4=,tag:RaJ3m2L1PO2kOz57Nzds7Q==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:41Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdAhXT4dQs5PQQLnm41ycBQZCfV+/v8WRHx9gslt0Gbq1Eg
+            xCKrTBpFvbpfeagMsVOkTiD3dn+E4bDodxNHEU2rpBvSWAG18NY23jG6N5gICD/l
+            v1d/srwg0ezUps4zSfQHZEL1PLBeUKDHYNOo0lrwJCDhgOd/1nQP0UVHqUGrDpC2
+            SyB/9Bdq4Hoo9wq2DzTMYy4rXB+UQhrHeS4=
+            =oNyy
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|dnsNames)$
+    version: 3.9.0

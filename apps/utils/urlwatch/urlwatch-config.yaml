@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: urlwatch-config
+    namespace: urlwatch
+    labels:
+        app: urlwatch
+data:
+    config.yaml: ENC[AES256_GCM,data:9uBrh4bBXZ3zf8P4yFeU0HIECcgtT3NTAwvGGeqsxVy61OsEoXhZbnwneDTB24nQJdR8UgnfJTKmTcJNWUmzvZtfgTSoFi/ANgAttTplDPpxcfYauifrIeiJVNVPsvNMPPA+4QK48Ixw9lSuKl/07T9NdX+bzetPN3P5yO6CKfZ4YvJm1rd81WsC6ciBafOAQ3HmEOsG/+Y8i3sHIiFBIqLjzCTx+iv96GElVbewM/wmw2CJRsS4N8uYsrkWZvCDkatbbvzUxT+2RTRs+xb4O/0IlS53nAbsROXuvPPV4PgoyqiWXhMANYI1eQgJzLG2Nx/EDVNVT+BUPLWLT/nM85A1Hg1fjTrKqQclPeRUapVGTikXgHubGktsSom1lNQG7koRi7sZelN+o2n79YR1Bz+rcsf2UPUtP9a7EHTpVEatI0sO6SYEHyftx2I=,iv:vZvwrB3SaTcG3Xu50jhAcCf/lmBU5wVXrvYNMeuJK1M=,tag:kPs1NHxLv0Czopz2nUhf2w==,type:str]
+sops:
+    lastmodified: "2026-12-03T22:35:42Z"
+    mac: ENC[AES256_GCM,data:ETLcFCpU9zjLXG0pYGTQS8Mrd8ywxmVNrzbHOZ+goKRGgTqSbMt0uTBLOvzuvgXzPtnLHv5Q68QGPUZcau5C/mqcHQyk0xMCy7QmmLlXAQUIp+fZxBtoCPjLoZ7Xmk5SKVDbXshvYifQ1SR/Te0YF7qpE2fZJmxTArQ/q6opf4Y=,iv:uQ4dLdZUVDyhsToszXX9qO6btsBuwqDWXmZlTpVP/OM=,tag:6UK24oGXRoux5E65o/ZmaQ==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:41Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdA/AE5GooiTDgf1typtX7uTGbyaZ0+u2fXQkXs5uMIFzMg
+            rNyn6vaV/4BnSTzsyj33mha7ot1holCso4mws5PYpyrSWAFOTjyi11L8D1kzWBUC
+            4pc7x1KSviWVYnaV5PcmQP0XZwxlU7t8QwbMb/ILFU/sc+3t3xKe8g14RTpRQBcf
+            kboHlxISdNAl8t+uDFtOOPwiiG2AxnEyXyU=
+            =p6YA
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|dnsNames)$
+    version: 3.7.1

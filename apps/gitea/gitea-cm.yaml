@@ -1,0 +1,32 @@
+apiVersion: v1
+data:
+    APP_NAME: ENC[AES256_GCM,data:JtBIK80hvfXG9qjXzdOL9w==,iv:OtcaDRIVsjhm9gQ/PgRc19KdKU3LL95A1OLu3J9lYdg=,tag:y29sqlqUnhqyY1bw7O8EGA==,type:str]
+    DB_HOST: ENC[AES256_GCM,data:UPLymb/fzqTUqoQ6hjVCdG0tO+8Aiw7PSqcHkj5us19rvfOGP2uFiA==,iv:Gbr1E0a4ubLTfvQAEwyRCwvufWOxzDbsRnuP/t2+4b8=,tag:YlV7HndZNoHBBEzVHra0tw==,type:str]
+    DB_NAME: ENC[AES256_GCM,data:lrklNyj0hA==,iv:QJzXWk03Ig1NkZPWTOPO0i0FzwmkIaf3W7Uhq3lPj7g=,tag:iw2eNsU8D0MVbJwaeov/cA==,type:str]
+    DB_TYPE: ENC[AES256_GCM,data:x/r9PaSRWqs=,iv:4RE6faaCrNifyiDSBXHcvLFpnnHbaxra4G5eBSb/FkA=,tag:bv5g1Ef55ZvfoG3nEVWSRw==,type:str]
+    DB_USER: ENC[AES256_GCM,data:Qie4vcU=,iv:cH8DPQEUY6c8InCZ8P8i7/ULyECvRPpZ9DyxHt4sKTk=,tag:9SjwGWzW1QE2ekr0pLygGg==,type:str]
+    DISABLE_REGISTRATION: ENC[AES256_GCM,data:ra4Ya0c=,iv:hqQzGbm+02WVgGyzuvKHeKEmsHWfROhXYsiz/DkbHLU=,tag:Qv9rNgLHbYrv9hgg8KGrBA==,type:str]
+    ROOT_URL: ENC[AES256_GCM,data:Z64NcTS5Znm8nIAyEh5WDGhzCp1L,iv:u5lp1XLx2PnW6PJIhpLw6ZXKE3gIMi1McowjuR/4sJ8=,tag:TU+Vfn3/HCc5aLQS2OgLoA==,type:str]
+    RUN_MODE: ENC[AES256_GCM,data:XmMkQg==,iv:toc4C9swACdR2Yk3+sD+bB9Y2/AuonFnzvBSwAGtVDc=,tag:qxndLR0Dqsxqi69ZgJYyKg==,type:str]
+    SSH_DOMAIN: ENC[AES256_GCM,data:8PukiIpUycscy8ZVDjNT02u+cU1E,iv:Smmz9Ln2dbzkMbeo0/1ybNahunYAeN2i5GY+ZJCQQJw=,tag:nRQ+i/6cFcNS0/rNPHWPfg==,type:str]
+kind: ConfigMap
+metadata:
+    name: gitea-values
+    namespace: gitea
+sops:
+    lastmodified: "2026-12-03T22:35:30Z"
+    mac: ENC[AES256_GCM,data:GpMFYH/7tiaYYshV9ThfiYzN20qVRNaDPZUtUyrBprWJmVJFEHD/RniFYDCpUAFF+EkErCKrYeUAb3i+IdXj+dFwljUcAN6qD8vLrk5asJvRg3U1kH9JjFocjJy17lwnpEBLYKMPgf0yqKd5SZlJOGrU6H8XWMKgtyNJad9KUfw=,iv:e6OO07ZN0jEWCJyt/tmU0VH+1eh53OQ7JEFYr93TENI=,tag:rWgbyYzFu2OwvidLiEi81A==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:30Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdAWKrCAZnwL+vkKpoN4j/PKBi8gZIZwCV/KgwAfSHclCog
+            0QLlT4sNAnzEq9FKpki1JBNsR8iHf4MNvz3uJtyKb03SWAFJRIazRfBnuPsRbLkL
+            o0McDH6emHR5vPngbz9bjWjUqa0nVqMpbe79yFv7iOx71IJe/LtJaw193coY8w70
+            2UD4LlChXYA7dv8xg0o54Q2qOEmBAgiwgeY=
+            =M4j3
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|dnsNames)$
+    version: 3.7.1

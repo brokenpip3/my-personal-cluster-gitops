@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    labels:
+        app: open-resume
+    name: open-resume
+    namespace: open-resume
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            app: open-resume
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                app: open-resume
+        spec:
+            containers:
+                - image: ENC[AES256_GCM,data:xiVpUNTzolTI7sTGjSkmOqSby09mBYCxaxL1Ljadbw83jYCAkA==,iv:vk0GGRXGX4FwDuMSWkK2TexSB+r7Nw5qweCj47vVvpc=,tag:Nvu/dkDwawQajb0u7prGog==,type:str]
+                  imagePullPolicy: IfNotPresent
+                  livenessProbe:
+                    failureThreshold: 3
+                    httpGet:
+                        path: /
+                        port: 3000
+                        scheme: HTTP
+                    initialDelaySeconds: 20
+                    periodSeconds: 5
+                    successThreshold: 1
+                    timeoutSeconds: 1
+                  name: open-resume
+                  ports:
+                    - containerPort: 3000
+                      name: http
+                      protocol: TCP
+                  resources:
+                    limits:
+                        cpu: 400m
+                        memory: 450Mi
+                    requests:
+                        cpu: 100m
+                        memory: 250Mi
+sops:
+    lastmodified: "2026-12-03T22:35:37Z"
+    mac: ENC[AES256_GCM,data:FFKi3pgvjHt3+opR68erpP/nixaLSz3Xn0yUmX5r1FmAya1/UtBut/V7r7S6+I48Re7L1CgKBMJq3WYI/Vb4WFkWomnPxewvHPtu7s0I7tbbIKCZ6JoVca4jtfmR19DjICBwORWArKeMt/SEuJQZxNg1eNOs1xIIh73NMqpWnjM=,iv:Pt7/EQhZ5modx+DDzeyCf/WQgAr+j/6IMvnaGyVH6hw=,tag:Yn51YQahLNG7ZOH03b7GRw==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:37Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdAiYdymLz/+uzsZxDJYZjjiwbvsX7agXgFmBa7kQNYmAcg
+            L26u7ptznvsY+4xTDF6rvvoIvQtcmET2NFD/mus8v/7SWAFKkxUYonwPaKnRw30u
+            VG+O85H86KHCgAvlkc+JaBkBXAIhzw/NW/rez1C5DXYDJT8bVlp8koRw+DqyyMno
+            73gCLT2IMiv7pKP3toPi4Vkg+1thLUpXPwI=
+            =AzY7
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|dnsNames|image)$
+    version: 3.9.0

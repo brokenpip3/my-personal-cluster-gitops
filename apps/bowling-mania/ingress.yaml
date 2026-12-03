@@ -1,0 +1,41 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+    name: bowling-mania
+    namespace: bowling
+    annotations:
+        cert-manager.io/cluster-issuer: letsencrypt-ovh
+spec:
+    ingressClassName: nginxinc
+    rules:
+        - host: ENC[AES256_GCM,data:wUPIeG6guAqnqOF5Q+6O4jp2emR1QH/oSg==,iv:VcDKzRTGgBiJF2GOLeAOpaAl28g/djRFqELf3RKkV6s=,tag:nJg6AnbFLkLqxAQkG0Fpzg==,type:str]
+          http:
+            paths:
+                - path: /
+                  pathType: Prefix
+                  backend:
+                    service:
+                        name: bowling-mania
+                        port:
+                            number: 80
+    tls:
+        - hosts:
+            - ENC[AES256_GCM,data:ID+Dnlx8+CLZwTUD2zk0kt/T6Cp91/fJyA==,iv:CYDxsD3wrmXS8QzzaI/8atK3LPJkrZFVIkXCqrvwL24=,tag:T2cDbk6ixzCga9nz5g6LoA==,type:str]
+          secretName: bowling-tls
+sops:
+    lastmodified: "2026-12-03T22:35:28Z"
+    mac: ENC[AES256_GCM,data:wwpHgQQDSSWvBR8tsOCs+vP2T072Cwkf8/p399r0p19Dpqja5Z+saGZHUoqEI2bZHWHptediwwjZKRdJ4W6VCiHdaKwWt2xjX6ZIJPac0CNsYpSEVQY2sGDLTN/KQZVEepcbX9RohBlakcYz9Hu5h1+zAHFvv8lS3/tWydMkA9M=,iv:V6Yw5kjSHW9W/7TOGe4Fdpt45ish4zRJf4qEA0cRUc4=,tag:rBK4EalRWbTRKECy/rqUsQ==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:27Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdAnG7CuCc2vPt1O1kM/H+Df6xwqe3KNBCztLGPvETRN0wg
+            u9PcJRU6awuKdf0F+RfoZ8MClY2R5hPYiD8grUMWoYDSWAEpD/eGr2f1eudYCrWy
+            nfuqzqDociSz9YujMAr+WwebMEeCUvrtVISQCKoZ364KW0hThK5jYntg0X/XV+CO
+            v2lJJ5Aj+lwPqP9KKoTFh5vSv/cCvSI1QM8=
+            =QvmI
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|dnsNames)$
+    version: 3.9.0

@@ -1,0 +1,34 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+    name: minio-tenant-s3-cert
+    namespace: minio
+spec:
+    dnsNames:
+        - ENC[AES256_GCM,data:1WbuiOaXZS9geRtMj2noy1c+Ns8=,iv:RqXWYm/0pGWt02T/lLZ5c5JztZJKuSqjS9JNFvFnDzE=,tag:kB/za6Vyu0MNuwvcx3YSmw==,type:str]
+        - ENC[AES256_GCM,data:MxH9o4iaLrW8NNZhw4orRGHOpvEDjqeZylJjH9U=,iv:MRyVKOGInuIawSBsuF023Tf3qKY8MBROliw/nLwYvMU=,tag:E3UxaDb+1Akc87OC7zs/vw==,type:str]
+        - ENC[AES256_GCM,data:gOH+MeqQwHcJc31lQng7YbDOmAJXydJYBQ5JRg==,iv:Hee+cuNVynDkw+JlCvdML6dnFPoGZGVRnOdV83EGa7s=,tag:Eli29rjI9snJbTVXVJhiZw==,type:str]
+        - ENC[AES256_GCM,data:JHhj6GqNAOhyIWOGiTSAOnGtzCkA29z0lbyW,iv:8qeOzOyEAJ3UI/d8RYeBoKGWJ8UsdlAq1UwdKJpW+QY=,tag:wmWE0GKnpqpnAz4LNr09PQ==,type:str]
+        - ENC[AES256_GCM,data:tW42rIPLGcEMwpK3uE/7cRktka1B6J21a7FG2048vUhTI3Jm,iv:q+Gz5PtE8kmGAz5/DRyUwd+z19ck8xBYe7l+kYlZnKg=,tag:WBT6BA8GsWTa8VUNoVckWQ==,type:str]
+        - ENC[AES256_GCM,data:OOFI8PlkLxZgynXo3DDphbnBmI0Ft9gyLJKKGZ6a7hR7Ygs=,iv:WLGjMFCBZD0KlYiPkLHQ7h8vIgsXUSMmhC6HGW5FtwQ=,tag:EgSFNCh/54WokPPN9+QKdw==,type:str]
+    issuerRef:
+        name: letsencrypt-ovh
+        kind: ClusterIssuer
+    secretName: minio-tenant-s3-cert
+sops:
+    lastmodified: "2026-12-03T22:35:36Z"
+    mac: ENC[AES256_GCM,data:15jTfUBtRuAKE/bAzhdjYyLMCkl1jRjsGPgnVQCUK1mdKTVfg+0hF+YiehFzG953Y/H8nsVkTzbfJRU0pHMlF2l3oueJZ3QzRZuI3VzZKGfrxZNtLnSB0pdObrGvtSDXD67j0vjmmzXBPBteSM786h3ASdPZq4zyWRWV6heQMjs=,iv:OVdgD7aGNRHgPqndZvjbAPZXiyxv7VZs8NcUVCnRSwg=,tag:dSHiS1N5yImjza8iidEUeA==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:35Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdA1R8Tji3RG62U1Wh7Z+D+2HHU7gsZ9GFaNncf88kd52Mg
+            VE48V4KJt/qT3rCNbw89Vk0GJU9jItqpKko9CIfq0+LSWAHtna/qUDj3T1nqI5gZ
+            pv4wOmDjXEaelU6okd11VXJDl+/hZQCpvAfJESBV+s6IbbejpqRAzlYBCYMvj5BF
+            QPbbPlOvwcTBeKBu5117iq7x3Bu80bNRO3U=
+            =HtpK
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|dnsNames)$
+    version: 3.9.0

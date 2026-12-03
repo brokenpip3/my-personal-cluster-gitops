@@ -1,0 +1,36 @@
+apiVersion: k8s.nginx.org/v1
+kind: VirtualServerRoute
+metadata:
+    name: foundryvtt-vsroute
+    namespace: foundryvtt
+    labels:
+        app: foundryvtt
+spec:
+    host: ENC[AES256_GCM,data:ITwKlcb6XKpf2oCOa5l6WbxmXYD+pBAnMjzmRQ==,iv:HUAGpvXbvR/0nBcPZIj684rV88XOGxLu/4DtNxOwqIk=,tag:cY2oHS+aTvSU6wb6xEOU9A==,type:str]
+    upstreams:
+        - name: foundryvtt
+          service: foundryvtt
+          port: 30000
+    subroutes:
+        - path: /
+          policies:
+            - name: authentik-forward-auth
+          action:
+            pass: foundryvtt
+sops:
+    lastmodified: "2026-12-03T22:35:29Z"
+    mac: ENC[AES256_GCM,data:lPJkTbAv1L3W4Zcq7UuBoyJREx23QfDrULELkbz6Lb9Xb2UTQqlBd+pXLMVXnPovapB3X+2GLlJhrF68l5Y8ejmnSZ0dYcjYyaG2vxEPiL0tUlGrHhtAoZmwpgLFzL7du6iVpheQCKyZFPug+L3EeUlhDtryT7jpGXFM+18OC6M=,iv:QvY+Evq3yb6OrC0SwxdHcLdT2rMGHvmGY1wHyhuaYRQ=,tag:uCNZ9bUh87YnWtXjEbTnRQ==,type:str]
+    pgp:
+        - created_at: "2026-12-03T22:35:29Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdAmbGE58i+TwD27suPJ0THA+lktJBZk/SW8wlPfNnjyCEg
+            Dw1vV+oNZ66aaTGDmMHoOJTNM7CK/fQHzt8HHUSJf/HSVgG1LiZGuvYsBZN/nCGb
+            Br6qra0An53oRmGxDQzydU/tmgKgNC1AZZ6d0br1DFJtGoi1eEdtHyd2klhjJrxH
+            5I+3mu1NdFZv7DqGDm86SXmdKdgLILs3
+            =jyjz
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|configLogicalBackup|paths|dnsNames|channel|image)$
+    version: 3.11.0
