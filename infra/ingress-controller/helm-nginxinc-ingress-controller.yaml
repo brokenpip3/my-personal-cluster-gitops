@@ -39,7 +39,7 @@ spec:
       image:
         # renovate: track-image-digest latest
         repository: ghcr.io/brokenpip3/nginx-ingress-modsecurity
-        digest: sha256:00f0a25222ef3967d751e60e3a3d9f1eb846cf82006937d4c4474c13a62b9277
+        digest: sha256:4b03a50303cba8579c035c8f2238b2518813e3c8906d25db414b327ba60f95e3
       config:
         entries:
           main-snippets: |
