@@ -1,0 +1,29 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: utils-ublock
+  namespace: flux-system
+spec:
+  interval: 10m
+  timeout: 5m
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  path: ./apps/utils/ublock-searchlist
+  decryption:
+    provider: sops
+    secretRef:
+      name: flux-sops
+  prune: true
+  dependsOn:
+    - name: infra-ingress-controller
+    - name: infra-certmanager-ovh-webhook
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: ublock-list
+      namespace: ublock-list
+    - apiVersion: cert-manager.io/v1
+      kind: Certificate
+      name: ublocklist-tls
+      namespace: ublock-list
