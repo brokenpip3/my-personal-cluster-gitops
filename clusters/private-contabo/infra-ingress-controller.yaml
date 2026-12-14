@@ -11,6 +11,10 @@ spec:
     name: flux-system
   path: ./clusters/private-contabo/overlays/ingress
   prune: true
+  decryption:
+    provider: sops
+    secretRef:
+      name: flux-sops
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
