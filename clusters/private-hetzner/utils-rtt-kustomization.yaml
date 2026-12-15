@@ -14,3 +14,12 @@ spec:
     name: flux-system
   path: ./apps/utils/rtt
   prune: true
+  patches:
+    - target:
+        kind: Deployment
+        name: rtt
+        namespace: rtt
+      patch: |-
+        - op: replace
+          path: /spec/replicas
+          value: 0

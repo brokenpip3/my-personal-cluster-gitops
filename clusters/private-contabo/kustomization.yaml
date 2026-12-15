@@ -6,3 +6,4 @@ resources:
   - infra-certmanager-ovh-webhook.yaml
   - infra-ingress-controller.yaml
   - utils-ublock.yaml
+  - utils-rtt.yaml
