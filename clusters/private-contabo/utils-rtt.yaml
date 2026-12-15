@@ -16,12 +16,3 @@ spec:
   prune: true
   dependsOn:
     - name: infra-storage
-  patches:
-    - target:
-        kind: Deployment
-        name: rtt
-        namespace: rtt
-      patch: |-
-        - op: replace
-          path: /spec/replicas
-          value: 0
