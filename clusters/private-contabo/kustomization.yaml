@@ -7,3 +7,5 @@ resources:
   - infra-ingress-controller.yaml
   - utils-ublock.yaml
   - utils-rtt.yaml
+  - infra-prometheus.yaml
+  - infra-prometheus-monitors.yaml

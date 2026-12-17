@@ -1,0 +1,28 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: infra-prometheus
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: flux-sops
+  interval: 10m
+  timeout: 10m
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  path: ./infra/prometheus/
+  prune: true
+  dependsOn:
+    - name: infra-storage
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: prometheus-stack
+      namespace: monitoring
+    - apiVersion: apps/v1
+      kind: StatefulSet
+      name: alertmanager-bot
+      namespace: monitoring
