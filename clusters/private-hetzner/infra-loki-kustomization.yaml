@@ -17,3 +17,12 @@ spec:
   dependsOn:
     - name: infra-storage
     - name: infra-prometheus
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: loki
+      namespace: loki
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: alloy
+      namespace: loki

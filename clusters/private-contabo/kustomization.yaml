@@ -9,3 +9,5 @@ resources:
   - utils-rtt.yaml
   - infra-prometheus.yaml
   - infra-prometheus-monitors.yaml
+  - infra-metric-server-kustomization.yaml
+  - infra-loki-kustomization.yaml

@@ -4,4 +4,4 @@ resources:
 - helm-loki-namespace.yaml
 - helm-loki-release.yaml
 - helm-loki-source.yaml
-- helm-promtail-release.yaml
+- helm-alloy-release.yaml
