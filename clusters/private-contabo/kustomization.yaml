@@ -11,3 +11,4 @@ resources:
   - infra-prometheus-monitors.yaml
   - infra-metric-server-kustomization.yaml
   - infra-loki-kustomization.yaml
+  - infra-datastore-postgres-operator-kustomization.yaml
