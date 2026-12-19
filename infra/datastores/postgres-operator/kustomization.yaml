@@ -3,3 +3,4 @@ kind: Kustomization
 resources:
 - helm-postgres-zalando-operator-release.yaml
 - helm-postgres-zalando-operator-source.yaml
+- backup-credentials.yaml

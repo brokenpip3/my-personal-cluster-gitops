@@ -5,39 +5,39 @@ metadata:
     namespace: rustfs
     annotations:
         cert-manager.io/cluster-issuer: letsencrypt-ovh
-        nginx.org/policies: rustfs-wireguard
         nginx.org/client-max-body-size: 64m
+        nginx.org/policies: rustfs-s3-access
 spec:
     ingressClassName: nginxinc
-    tls:
-        - hosts:
-            - ENC[AES256_GCM,data:ZYJ+gs0bJAL50f2KvXuZ+7zLonM=,iv:Vry7UlgdWx4ui3OBMYKYNttIKcb1JzfaaeTeo0KwUn8=,tag:IH/IM90bwoGzEdq8k/OX6w==,type:str]
-          secretName: rustfs-s3-tls
     rules:
-        - host: ENC[AES256_GCM,data:/1c0mACXuxoto9pe+HbKsz5cPPo=,iv:PptfeWmi8/SiDXwntm1XUzdSn0rld8VRO/H8vT2Ty+8=,tag:Iid/DIWjsdnsGPtLxsFIlw==,type:str]
+        - host: ENC[AES256_GCM,data:TxeFJ8UIzVIqsc3JcdHohnQ5LZM=,iv:ZO1brnSGBOBPpMIkfqHW5sGx+jECYyD+FkdflFRmOfY=,tag:Nja/06ZSCpwLDAqyhcce8g==,type:str]
           http:
             paths:
-                - path: ENC[AES256_GCM,data:Ug==,iv:Lx0EZCx6Wj2rtEvUKeamiJnnnKB9mIhL+sDucJacueQ=,tag:6yrwi4cc9hpEoIcDZM4FzA==,type:str]
-                  pathType: ENC[AES256_GCM,data:p4A9EIUW,iv:DJEmfs4Wf6QVq9WvvOV90WhMQk31W2mGr9cSTCuAhUc=,tag:hVPw9fXj/n2/sujPeqhUJA==,type:str]
-                  backend:
+                - backend:
                     service:
-                        name: ENC[AES256_GCM,data:ZnLnZOcfsZZk,iv:GJ8TuJ/JEtRWiVAa1g6WuAxZi/1ymN5G3FP5DEEjtk8=,tag:InasrqW0iXc0izL514WTpg==,type:str]
+                        name: ENC[AES256_GCM,data:Xa13/7W282gh,iv:baseNzY0he7w+/p9a3ch386e/qCh9igCy0wJhZ4ZOt0=,tag:hU17a9XiiOsjoemJ5d8Jvw==,type:str]
                         port:
-                            number: ENC[AES256_GCM,data:BZ7tvw==,iv:rJhzTiisraW/E/eMc6WeeWxnpqizfeGkZ8daJJpc+mE=,tag:ttLCINIZgoYE+fnn/Qa9iw==,type:int]
+                            number: ENC[AES256_GCM,data:WVuAFw==,iv:yTHx29dlTlQGt5Dmlg9LoOMmpbJMU39YYsi17I+EMS4=,tag:VHXhJT0ZIn1IQbcLqe6Qbg==,type:int]
+                  path: ENC[AES256_GCM,data:+g==,iv:fAovn0EMFuf3aB6R1FkfthZS7uZ9JUEm26CPQaEJfKg=,tag:2HOqgC4nYlxLDpCJhyFPrQ==,type:str]
+                  pathType: ENC[AES256_GCM,data:ffROtM26,iv:DM+vlxBkRlIUYtWkmUxm94F1gS8sAWpDA0SaN5z6TtM=,tag:bmAkdvS0iMIyenqmH5LheA==,type:str]
+    tls:
+        - hosts:
+            - ENC[AES256_GCM,data:xLJ/qP5QrbfYLz8ycJKKlWZziSc=,iv:zPNMqAQrS8hUF30J/h97RtfSPxmK+uBVdgA0nlUNv+w=,tag:eEU9nmRz/O0HdMwAxMZXNg==,type:str]
+          secretName: rustfs-s3-tls
 sops:
-    lastmodified: "2026-12-19T16:09:09Z"
-    mac: ENC[AES256_GCM,data:sZGUE9PIMSvNySwTZWYE1B5KBZROIY1YxFTAhUFrDfLUVSQZciqCeKO2g20+aTXxc+AZS8PIox+hVr1tdTcFfgOh225GDIn/DOHQiy7SYSl8A8EDxBoQT5Odoq4MTZvFH08t1t/9cMUN3mim/OwjRN/o9FFiKBAfHH6QyGX4VCI=,iv:v4JxjfZnPAR1d46Bl/tPvti5NC04iaV06JGGEag4Ztc=,tag:93fNPog+KMvJc4nDBVFvdg==,type:str]
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|configLogicalBackup|paths|dnsNames|channel|image)$
+    lastmodified: "2026-12-19T21:24:26Z"
+    mac: ENC[AES256_GCM,data:yXdneuJscmj7HkkcmQR6iFCQqok8PRxON+y2Q+cTEiZNm3ISLdIh9qR0CHJBoe27RPhUAhZbetOCmnN4qQGGn6kDrX47NBoKJ0Vpm9/2rdgUysM86RoBdKy4NWIljUVuqGU8VcT3zCTmC4wC+lEBmUAhzwIcjsSIvHPQQlPsIMU=,iv:SePAoc3dGKykoOd+oSP51ELRoKhvVi5PbsoU2TQL2lE=,tag:JphVvYRZT3NASIMJ5OgBdQ==,type:str]
     pgp:
-        - created_at: "2026-12-19T16:05:07Z"
+        - created_at: "2026-12-19T21:24:26Z"
           enc: |-
             -----BEGIN PGP MESSAGE-----
 
-            hE4D5rgtDtY4tbESAQdA/akZ2T28xq7Ckc0b9AAAsEfLjXOOBBylzVmRpp5irggg
-            VLScpthRvIvVw7qHN+7+5QuFKa3ZvkGsfwfl3GP6KwnSWAFjxjDQMh+tLwlEoZhZ
-            n/J1NYtgJyV/lYXBxyBQ2SN/OSt3SfCGMOR5hhYTMoW1Qd3bCW0SVH37B/pDT3XE
-            s1j6vMgrkLrycHKvdFLtILEQ/MokRNu1jAE=
-            =CAMX
+            hE4D5rgtDtY4tbESAQdA1XdRXV6XhAyq58LJ7LJwRpbXo99PUUE8RaV8NcpUTDog
+            F6V2WzJ7nLqjE1mFYMK42OohQGasb3D32i6AgnSGsHrSWAH5wOq1UBO1NNkmD/8q
+            crN1JlgfbDwIn03R7ZqAK9MHMFT5rnNXRQf5CzaYo3CbCqcmi2NIdTpXIXTi3s5+
+            umB6SJLuyvwRyPu7f2xXAPnUSQGhhMaUd98=
+            =8707
             -----END PGP MESSAGE-----
           fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
-    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|configLogicalBackup|paths|dnsNames|channel|image)$
-    version: 3.11.0
+    version: 3.13.3

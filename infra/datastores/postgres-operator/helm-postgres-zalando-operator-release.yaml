@@ -23,6 +23,17 @@ spec:
         crds: Create
     install:
         crds: CreateReplace
+    valuesFrom:
+        - kind: Secret
+          name: postgres-rustfs-backup
+          valuesKey: accesskey
+          targetPath: configLogicalBackup.logical_backup_s3_access_key_id
+          optional: true
+        - kind: Secret
+          name: postgres-rustfs-backup
+          valuesKey: secretkey
+          targetPath: configLogicalBackup.logical_backup_s3_secret_access_key
+          optional: true
     values:
         resources:
             limits:
@@ -41,26 +52,26 @@ spec:
         configKubernetes:
             enable_pod_disruption_budget: false
         configLogicalBackup:
-            logical_backup_s3_access_key_id: ENC[AES256_GCM,data:dUBsrQOGgw9SYXTOuXxu,iv:Br9IQo+kXiCXv3RqrgqrURKn6PIEd2VMYCqtHMv9zOU=,tag:vjRv277hPHnP1jxrFw45zw==,type:str]
-            logical_backup_s3_secret_access_key: ENC[AES256_GCM,data:KCajUbc+90IAMdCojFVuHrTq,iv:qAaMlzM44AXVJGGBL8Mp3clnrfXoIdRS+IDQJjTiZsM=,tag:aaXMBI0sJ7HB2b2vUTI4Og==,type:str]
-            logical_backup_s3_bucket: ENC[AES256_GCM,data:1PRceFG3+GM7,iv:ryxFyD5fTbcvjh2zoUKRmntm71fTU37J77FCEqocEjI=,tag:u7ptx1h7d/UAxvdtvSxU7A==,type:str]
-            logical_backup_s3_endpoint: ENC[AES256_GCM,data:72LyVZwcl4IjcazpZSrI2nRntBLdK3OD5Z/npA==,iv:eyDQnpPWQolJ4GHdiwPC4ao8bsv1L2t9+BECmF0xqCU=,tag:vpdIii19+fPYJjXfmiCp1A==,type:str]
-            logical_backup_schedule: ENC[AES256_GCM,data:Yy5o2ggp8whYBE8=,iv:sBNzQ96E2VPtyeQWu5uesgjOimokANRafXlhfQl3bWQ=,tag:cWdlKak8CvXn+UYbH6Xzow==,type:str]
+            logical_backup_s3_bucket: ENC[AES256_GCM,data:09hfiCZYGkRU,iv:3jbOGE7k922fPkzDSncVs5i1aHtijCW1jDhKOvg5Yrw=,tag:2yWX9cWic3Xkegp6nhoQ3Q==,type:str]
+            logical_backup_s3_endpoint: ENC[AES256_GCM,data:tBFo43Hv76uySjde/RJE2FGAcOO+zenMK/RoHfAA8uoA8H1khk0Xug+bSNdjcQ==,iv:GToI3ZuA3eiGWUYBQZgaVxBVyf3KrR5n2e3yakeXylA=,tag:/5kraEDSRJw4qVfnJK/Fiw==,type:str]
+            logical_backup_s3_region: ENC[AES256_GCM,data:NFu8cxHAeXSs,iv:0j16b1RyjF0Gg46+GRjW8yq6XypM3p1YfCDaTlNHbPQ=,tag:+fxY+nwq1MBk2PaYNgnF7Q==,type:str]
             logical_backup_s3_sse: ""
+            logical_backup_schedule: ENC[AES256_GCM,data:ye+gPljD6mC8fw==,iv:2X6BfQQBoA2Ze/evr+PIPIKiH3pOBOy+b2deyamP9A0=,tag:F5Y/MEN0S/TDiSDRGAvb/Q==,type:str]
+            logical_backup_s3_retention_time: ENC[AES256_GCM,data:+Obw0AIQ8w==,iv:5wXl9YHd6pOS1drnL64m1iDDA9Bo3XK4xX9AIwtFkfo=,tag:fEigCi/+8jaiY47TbwjwXw==,type:str]
 sops:
-    lastmodified: "2026-12-03T22:35:44Z"
-    mac: ENC[AES256_GCM,data:AcK3pYNeI9nYzfWMCUjzfK/NHycHpG+hsvGifWKXyrvHIAQA4QRut6IZw8DHaTkXIBnjE94MRuDaiRxx+Mi6jRdOnOf1VjWL/nDKHo0GcROCq1cYDdecZlz5T0plgD3yJDz8Du4upjIOhWAwjZlvEJs2bRc3YnUKmtcYZgbVUQI=,iv:sjfJn6hu8Bdkx8I5dFdM6yddUclLEjTCAN7dAQsa7vg=,tag:sb42iTOoOjpNCp5nu41FRA==,type:str]
+    lastmodified: "2026-12-19T21:39:37Z"
+    mac: ENC[AES256_GCM,data:jYn16cy+m4JOEe0G+qJG9/1SxzGXfYsmeDJt+s2obpFhxcQ32k82xDTTyAxx+1yEG46GnrHbPL3A7wXxjMeiKA9VykH2KAjJ3B538e85yWPZuMqSWNA+ojodoc3rXEUwUxxR2t+pRrbwZAKikVJgFnDbA2wh94MRuou7QdJhzuU=,iv:X4ubGYZTJhjndD8Sp/pEUvVB7YeXdWS4rvs9MSC6W7o=,tag:nJxu4B+dDiU2oYL0CcADLw==,type:str]
     pgp:
-        - created_at: "2026-12-03T22:35:44Z"
+        - created_at: "2026-12-19T21:39:37Z"
           enc: |-
             -----BEGIN PGP MESSAGE-----
 
-            hE4D5rgtDtY4tbESAQdA4Jn/S0UNSlvMrBF9tRKxqqD+ZYtp1jqQTKREDs7GmEUg
-            aSfxFQD0rPF+jdzNtywg+ZjCIpXtdA9J9VqkoHufqXXSUQFjItZ6kxMTSeQglQAW
-            lhTf9Zk9A+RZ9jz1mk3BOAvN063nJkaJctceyezivdykmLtasVfUvAntb+Jr2I++
-            HPMqoilVR/ZOfCshz6Jixm4H3w==
-            =9PGI
+            hE4D5rgtDtY4tbESAQdAb0oMoKVfd5Wv0EOgLwtO8oV8DX27jlnHvlQQNOUJdnAg
+            KyssgUXknu6fdybJXWlQEBQ1HzTydSmbyek/zx23dubSWAFFdttJew8RLv2U0K6i
+            e2FTW/IvpqSL9vt7XbQkUk1sLFHJNEP6310sxnS8Ov1Prl4k6VnVOkUZXWKQwIgg
+            z+4Ceb3XTTYjPmkImEAkRuz+xl5ET74tjFc=
+            =AeCU
             -----END PGP MESSAGE-----
           fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
-    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|configLogicalBackup|paths)$
-    version: 3.9.0
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|configLogicalBackup|paths|dnsNames|channel|image)$
+    version: 3.11.0
