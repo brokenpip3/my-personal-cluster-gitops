@@ -30,11 +30,8 @@ spec:
           postgresql:
             version: "17"
           enableLogicalBackup: false
-    - patch: |
-        apiVersion: helm.toolkit.fluxcd.io/v2
-        kind: HelmRelease
-        metadata:
-          name: authentik
-          namespace: authentik
-        spec:
-          suspend: true
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: authentik
+      namespace: authentik
