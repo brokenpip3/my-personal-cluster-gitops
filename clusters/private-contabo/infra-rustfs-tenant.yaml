@@ -13,6 +13,8 @@ spec:
   dependsOn:
     - name: infra-storage
     - name: infra-rustfs-operator
+    - name: infra-ingress-controller
+    - name: infra-certmanager
   decryption:
     provider: sops
     secretRef:

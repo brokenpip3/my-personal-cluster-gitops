@@ -2,6 +2,8 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - tenant.yaml
+  - s3-ingress.yaml
+  - s3-access-policy.yaml
   - rustfs-root.yaml
   - rustfs-pulumi.yaml
   - rustfs-pg-backup.yaml

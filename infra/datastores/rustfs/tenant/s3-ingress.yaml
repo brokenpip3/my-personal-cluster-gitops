@@ -1,0 +1,43 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+    name: rustfs-s3
+    namespace: rustfs
+    annotations:
+        cert-manager.io/cluster-issuer: letsencrypt-ovh
+        nginx.org/policies: rustfs-wireguard
+        nginx.org/client-max-body-size: 64m
+spec:
+    ingressClassName: nginxinc
+    tls:
+        - hosts:
+            - ENC[AES256_GCM,data:ZYJ+gs0bJAL50f2KvXuZ+7zLonM=,iv:Vry7UlgdWx4ui3OBMYKYNttIKcb1JzfaaeTeo0KwUn8=,tag:IH/IM90bwoGzEdq8k/OX6w==,type:str]
+          secretName: rustfs-s3-tls
+    rules:
+        - host: ENC[AES256_GCM,data:/1c0mACXuxoto9pe+HbKsz5cPPo=,iv:PptfeWmi8/SiDXwntm1XUzdSn0rld8VRO/H8vT2Ty+8=,tag:Iid/DIWjsdnsGPtLxsFIlw==,type:str]
+          http:
+            paths:
+                - path: ENC[AES256_GCM,data:Ug==,iv:Lx0EZCx6Wj2rtEvUKeamiJnnnKB9mIhL+sDucJacueQ=,tag:6yrwi4cc9hpEoIcDZM4FzA==,type:str]
+                  pathType: ENC[AES256_GCM,data:p4A9EIUW,iv:DJEmfs4Wf6QVq9WvvOV90WhMQk31W2mGr9cSTCuAhUc=,tag:hVPw9fXj/n2/sujPeqhUJA==,type:str]
+                  backend:
+                    service:
+                        name: ENC[AES256_GCM,data:ZnLnZOcfsZZk,iv:GJ8TuJ/JEtRWiVAa1g6WuAxZi/1ymN5G3FP5DEEjtk8=,tag:InasrqW0iXc0izL514WTpg==,type:str]
+                        port:
+                            number: ENC[AES256_GCM,data:BZ7tvw==,iv:rJhzTiisraW/E/eMc6WeeWxnpqizfeGkZ8daJJpc+mE=,tag:ttLCINIZgoYE+fnn/Qa9iw==,type:int]
+sops:
+    lastmodified: "2026-12-19T16:09:09Z"
+    mac: ENC[AES256_GCM,data:sZGUE9PIMSvNySwTZWYE1B5KBZROIY1YxFTAhUFrDfLUVSQZciqCeKO2g20+aTXxc+AZS8PIox+hVr1tdTcFfgOh225GDIn/DOHQiy7SYSl8A8EDxBoQT5Odoq4MTZvFH08t1t/9cMUN3mim/OwjRN/o9FFiKBAfHH6QyGX4VCI=,iv:v4JxjfZnPAR1d46Bl/tPvti5NC04iaV06JGGEag4Ztc=,tag:93fNPog+KMvJc4nDBVFvdg==,type:str]
+    pgp:
+        - created_at: "2026-12-19T16:05:07Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdA/akZ2T28xq7Ckc0b9AAAsEfLjXOOBBylzVmRpp5irggg
+            VLScpthRvIvVw7qHN+7+5QuFKa3ZvkGsfwfl3GP6KwnSWAFjxjDQMh+tLwlEoZhZ
+            n/J1NYtgJyV/lYXBxyBQ2SN/OSt3SfCGMOR5hhYTMoW1Qd3bCW0SVH37B/pDT3XE
+            s1j6vMgrkLrycHKvdFLtILEQ/MokRNu1jAE=
+            =CAMX
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|configLogicalBackup|paths|dnsNames|channel|image)$
+    version: 3.11.0

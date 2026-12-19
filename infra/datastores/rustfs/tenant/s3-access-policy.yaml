@@ -1,0 +1,9 @@
+apiVersion: k8s.nginx.org/v1
+kind: Policy
+metadata:
+  name: rustfs-wireguard
+  namespace: rustfs
+spec:
+  accessControl:
+    allow:
+      - 172.26.10.20/32
