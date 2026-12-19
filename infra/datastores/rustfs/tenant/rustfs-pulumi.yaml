@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: rustfs-pulumi
+    namespace: rustfs
+    labels:
+        rustfs.tenant: rustfs
+type: Opaque
+stringData:
+    accesskey: ENC[AES256_GCM,data:kGfS3xNgaOudlxjVoio/c7uQ91Y2pxgo,iv:Ign5CqWm5ONMeUKXpNqtK5aNoPtdaerhJe2mkKfrCrA=,tag:nZ2yaOJpiLFUu2mGgpGIbQ==,type:str]
+    secretkey: ENC[AES256_GCM,data:w9TS5Yn7Zyh8ymV0dmsLzo20DXdvRk5Rr1RCd7whq9e0bJOzPbB/LpBNzSmRtDvE,iv:5Q/RKk8TFAeZBGJseXbHSFXIH73cEuicCXRseEzSHEs=,tag:0yk2GWB1t5fDU+HZ4QG/Pg==,type:str]
+sops:
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|configLogicalBackup|paths|dnsNames|channel|image)$
+    lastmodified: "2026-12-19T14:45:49Z"
+    mac: ENC[AES256_GCM,data:x+oim80COGdckD3//wuWkdD2sUqGiCMTQFuPzMb1pZbqaZJZ+oRgXUeOsKIA09BMRzir1nUX3vB/zjfMgQtSTrXUmfgb7azjuExsrsP88xsokSqK+SHo1X0zCAD0UNw/0nS7Ye7sTHzit180Km2e1G9DjJRfGevDpeJruj9EnpA=,iv:OMEWCdhjm6ct1BWnyAOroj1WewbB5BXBXQ8WLx99sY8=,tag:c7tcex2H28gCwkzzzt1QwA==,type:str]
+    pgp:
+        - created_at: "2026-12-19T14:45:49Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdAS7IBAIfm5Zgx6mUpWscWfW1Q0r6KDyAr0c4BpUZwmX0g
+            a42Bt7LIcAQJj3loOGJL/Ki7i/ve75inVobNfXUwAQjSWAG8lmV8O6L32C5P45Wb
+            tTulyoVhqU70zc7v3EnB//NVEzGQb1sEQFoTgtYFnhffPjaA+ggCSomaxwKyUkEV
+            YNd4iNQAuRF+SoOIYuZU2+sbajskLvU8Q7A=
+            =276r
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    version: 3.13.3

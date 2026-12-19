@@ -1,0 +1,54 @@
+apiVersion: rustfs.com/v1alpha1
+kind: Tenant
+metadata:
+  name: rustfs
+  namespace: rustfs
+spec:
+  image: docker.io/rustfs/rustfs:1.1.0
+  credsSecret:
+    name: rustfs-root
+  pools:
+    - name: pool-0
+      servers: 1
+      persistence:
+        volumesPerServer: 1
+        volumeClaimTemplate:
+          storageClassName: local
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 10Gi
+  buckets:
+    - name: pulumi
+      anonymous: Private
+      deletionPolicy: Retain
+    - name: pg-backup
+      anonymous: Private
+      deletionPolicy: Retain
+  policies:
+    - name: pulumi
+      deletionPolicy: Retain
+      document:
+        configMapKeyRef:
+          name: rustfs-policies
+          key: pulumi.json
+    - name: pg-backup
+      deletionPolicy: Retain
+      document:
+        configMapKeyRef:
+          name: rustfs-policies
+          key: pg-backup.json
+  users:
+    - name: pulumi
+      credsSecret:
+        name: rustfs-pulumi
+      policies:
+        - pulumi
+      deletionPolicy: Retain
+    - name: pg-backup
+      credsSecret:
+        name: rustfs-pg-backup
+      policies:
+        - pg-backup
+      deletionPolicy: Retain

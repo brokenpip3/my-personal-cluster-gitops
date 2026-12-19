@@ -13,3 +13,5 @@ resources:
   - infra-loki-kustomization.yaml
   - infra-datastore-postgres-operator-kustomization.yaml
   - apps-authentik-kustomization.yaml
+  - infra-rustfs-operator.yaml
+  - infra-rustfs-tenant.yaml

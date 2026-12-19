@@ -1,0 +1,25 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: rustfs-operator
+  namespace: rustfs
+spec:
+  interval: 30m
+  chart:
+    spec:
+      chart: rustfs-operator
+      version: "0.0.9"
+      sourceRef:
+        kind: HelmRepository
+        name: rustfs
+  install:
+    crds: Create
+  upgrade:
+    crds: CreateReplace
+  values:
+    console:
+      enabled: false
+    cosiDriver:
+      enabled: false
+    sts:
+      enabled: false
