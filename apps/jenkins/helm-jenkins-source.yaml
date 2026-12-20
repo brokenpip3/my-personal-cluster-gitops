@@ -15,7 +15,7 @@ spec:
     interval: 10m
     url: https://github.com/jenkinsci/kubernetes-operator
     ref:
-      branch: master
+      tag: v0.10.0
     ignore: |
         /*
         !/chart/jenkins-operator

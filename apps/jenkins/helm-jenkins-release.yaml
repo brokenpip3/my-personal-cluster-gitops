@@ -22,15 +22,19 @@ spec:
                 name: jenkins-k8s-operator
                 namespace: flux-system
             interval: 10m
-            version: '0.10.0-beta1'
+            version: '0.10.0'
     values:
       operator:
         replicaCount: 0
-        image: quay.io/jenkins-kubernetes-operator/operator:v0.10.0-beta1
+        image:
+          repository: quay.io/jenkins-kubernetes-operator/operator
+          tag: v0.10.0
       jenkins:
         enabled: true
         namespace: jenkins
-        image: docker.io/jenkins/jenkins:2.580.3-lts
+        image:
+          repository: docker.io/jenkins/jenkins
+          tag: 2.580.3-lts
         plugins:
         - name: github-branch-source
           version: 1967.vdea_d580c1a_b_a_
@@ -72,7 +76,9 @@ spec:
         - name: kubernetes-credentials-provider
           version: 1.303.vdfcf47fb_b_fef
         backup:
-          image: quay.io/jenkins-kubernetes-operator/backup-pvc:v0.5.1
+          image:
+            repository: quay.io/jenkins-kubernetes-operator/backup-pvc
+            tag: v0.5.1
           enabled: true
           pvc:
             enabled: true

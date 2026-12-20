@@ -17,3 +17,6 @@ resources:
   - infra-rustfs-tenant.yaml
   - apps-grimmory-kustomization.yaml
   - apps-forgejo-kustomization.yaml
+  - apps-openresume-kustomization.yaml
+  - apps-jenkins-kustomization.yaml
+  - cicd-kustomization.yaml
