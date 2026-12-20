@@ -23,6 +23,7 @@ spec:
       blueprints:
         secrets:
           - authentik-blueprints
+          - authentik-forgejo-blueprint
       authentik:
         log_level: info
         web:

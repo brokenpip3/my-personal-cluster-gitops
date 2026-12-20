@@ -8,3 +8,4 @@ resources:
 - authentik-secret.yaml
 - helm-authentik-release.yaml
 - authentik-ingress.yaml
+- forgejo-blueprint-secret.yaml

@@ -9,3 +9,4 @@ resources:
   - database-secret.yaml
   - ingress.yaml
   - ssh-secret.yaml
+  - authentik-secret.yaml

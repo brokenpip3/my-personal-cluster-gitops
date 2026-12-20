@@ -11,6 +11,10 @@ spec:
   install:
     remediation:
       retries: 5
+  valuesFrom:
+    - kind: Secret
+      name: forgejo-authentik
+      valuesKey: values.yaml
   values:
     fullnameOverride: forgejo
     persistence:
@@ -38,6 +42,8 @@ spec:
           SSH_LISTEN_PORT: 4444
         actions:
           ENABLED: false
+        oauth2_client:
+          ENABLE_AUTO_REGISTRATION: true
         service:
           DISABLE_REGISTRATION: true
       additionalConfigFromEnvs:
