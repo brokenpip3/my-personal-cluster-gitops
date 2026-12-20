@@ -21,18 +21,14 @@ spec:
     - name: apps-authentik
   healthChecks:
     - apiVersion: apps/v1
+      kind: Deployment
+      name: grimmory
+      namespace: grimmory
+    - apiVersion: apps/v1
       kind: StatefulSet
       name: grimmory-mariadb
       namespace: grimmory
   patches:
-    - patch: |
-        apiVersion: apps/v1
-        kind: Deployment
-        metadata:
-          name: grimmory
-          namespace: grimmory
-        spec:
-          replicas: 0
     - patch: |
         apiVersion: batch/v1
         kind: CronJob
