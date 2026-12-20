@@ -20,3 +20,4 @@ resources:
   - apps-openresume-kustomization.yaml
   - apps-jenkins-kustomization.yaml
   - cicd-kustomization.yaml
+  - apps-foundryvtt-kustomization.yaml
