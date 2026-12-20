@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: rustfs-grimmory-backup
+    namespace: rustfs
+type: Opaque
+stringData:
+    accesskey: ENC[AES256_GCM,data:q30ozJjmX0OmF/6cN49KgOYx9jT6TyLz,iv:KdaKyi960zsqB85yU0orUtmUvO5emlZF5+H42ah7FBM=,tag:pvUtFRbjZ3JRTw+fuRt8UQ==,type:str]
+    secretkey: ENC[AES256_GCM,data:UfThFAr3Gk+REjiTLKFghqrC9MHEsqdwgpBtjugQ+5D5WTg2ZY7khO842cpoLD3S,iv:5Bsrb3401/w2Luyz7owdfuZCLGj7mM0D7TEtXnCI0J4=,tag:BpS/Bh+pO1LFoB1Et+KN3w==,type:str]
+sops:
+    encrypted_regex: ^(data|stringData|consumerKey|email|groupName|applicationKey|host|hosts|server|configLogicalBackup|paths|dnsNames|channel|image)$
+    lastmodified: "2026-12-20T15:13:50Z"
+    mac: ENC[AES256_GCM,data:bBs3EP+k7x8Ne2GrG3qbTHoC1au8L60ii1kvuBlLSiGZQgw5OcaoC88mcwJN8XS0mOmCHS44f+64qw/Erw+Nyt0QW143NyEcOUS/9uLrHgSmY8Ab+ilX426XoS31cAe+uI/Kn7CDgKjQVTnVtYvaqv8Lt2BNIftmYHI6MZYonHU=,iv:LRNGirvX0HhNXchtQoaFY2GmO7fpFVaL9kEvtGBi2Gs=,tag:YCjXgKrXC61pfrpOykaiog==,type:str]
+    pgp:
+        - created_at: "2026-12-20T15:13:50Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdABs1yEaVxPWQGqaEhn6H62nfQno74bRZ668PreAnQGh8g
+            RnIx2Pf2vhcke8ueBDRojGria3cCip/r637WUPfHz53SWAGuyNKTwGA0Hc+BirF9
+            lP2tlfVca2f25slwzjRKqPuKWqPKsZe0qIF1dQV3kuF88xJR0hHhpgWEIXk90ZDh
+            jXvsb3WdzvKb9nbbip4vBqj6siI1PPg1BRE=
+            =Hk+u
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    version: 3.13.3

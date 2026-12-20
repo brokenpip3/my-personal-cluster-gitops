@@ -26,6 +26,18 @@ spec:
     - name: pg-backup
       anonymous: Private
       deletionPolicy: Retain
+    - name: grimmory-backup
+      anonymous: Private
+      deletionPolicy: Retain
+      lifecycle:
+        state: Present
+        rules:
+          - id: expire-database-backups
+            status: Enabled
+            filter:
+              prefix: mariadb/grimmory/
+            expiration:
+              days: 14
   policies:
     - name: pulumi
       deletionPolicy: Retain
@@ -39,6 +51,12 @@ spec:
         configMapKeyRef:
           name: rustfs-policies
           key: pg-backup.json
+    - name: grimmory-backup
+      deletionPolicy: Retain
+      document:
+        configMapKeyRef:
+          name: rustfs-grimmory-backup-policy
+          key: grimmory-backup.json
   users:
     - name: pulumi
       credsSecret:
@@ -51,4 +69,10 @@ spec:
         name: rustfs-pg-backup
       policies:
         - pg-backup
+      deletionPolicy: Retain
+    - name: grimmory-backup
+      credsSecret:
+        name: rustfs-grimmory-backup
+      policies:
+        - grimmory-backup
       deletionPolicy: Retain

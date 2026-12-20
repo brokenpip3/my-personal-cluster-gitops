@@ -19,6 +19,7 @@ spec:
     - name: infra-ingress-controller
     - name: infra-certmanager
     - name: apps-authentik
+    - name: infra-rustfs-tenant
   healthChecks:
     - apiVersion: apps/v1
       kind: Deployment
@@ -28,12 +29,3 @@ spec:
       kind: StatefulSet
       name: grimmory-mariadb
       namespace: grimmory
-  patches:
-    - patch: |
-        apiVersion: batch/v1
-        kind: CronJob
-        metadata:
-          name: grimmory-mariadb-backup
-          namespace: grimmory
-        spec:
-          suspend: true

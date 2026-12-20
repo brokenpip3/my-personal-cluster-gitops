@@ -7,11 +7,16 @@ resources:
   - rustfs-root.yaml
   - rustfs-pulumi.yaml
   - rustfs-pg-backup.yaml
+  - rustfs-grimmory-backup.yaml
 configMapGenerator:
   - name: rustfs-policies
     namespace: rustfs
     files:
       - pulumi.json
       - pg-backup.json
+  - name: rustfs-grimmory-backup-policy
+    namespace: rustfs
+    files:
+      - grimmory-backup.json
 generatorOptions:
   disableNameSuffixHash: true
