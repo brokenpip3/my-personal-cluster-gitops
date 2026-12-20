@@ -16,3 +16,4 @@ resources:
   - infra-rustfs-operator.yaml
   - infra-rustfs-tenant.yaml
   - apps-grimmory-kustomization.yaml
+  - apps-forgejo-kustomization.yaml

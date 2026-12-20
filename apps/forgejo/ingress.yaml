@@ -1,0 +1,52 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+    name: forgejo
+    namespace: forgejo
+    annotations:
+        cert-manager.io/cluster-issuer: letsencrypt-ovh
+spec:
+    ingressClassName: nginxinc
+    tls:
+        - hosts:
+            - ENC[AES256_GCM,data:vUi8fPHgYIhj9W2nCWd7814oC5tG,iv:kcksFPDYx2Fs31kwwekG9qls3Bs0XaQ6U1HxkCR7D60=,tag:/1IQzCDW4vDXY/Xlc1MUSQ==,type:str]
+            - ENC[AES256_GCM,data:7QcFQEDdR/KANKx6SLWK8u7S8vY=,iv:SIj3EVS/2IuZI6i5KWp/fxpBwfc2V7nFooS1S984cv4=,tag:eqHgkTxJ4JnlYuWRUHN7Tg==,type:str]
+          secretName: forgejo-tls
+    rules:
+        - host: ENC[AES256_GCM,data:7nB2stiSzoRN3PO8o7rQG+ZItxSX,iv:4B9XxJ/SCyWLC2WZBNaBhKMI/jNH3NWYQVCvyFrpoKQ=,tag:JwQ/Y1hZmBssIKdeiOXnng==,type:str]
+          http:
+            paths:
+                - path: /
+                  pathType: Prefix
+                  backend:
+                    service:
+                        name: forgejo-http
+                        port:
+                            number: 3000
+        - host: ENC[AES256_GCM,data:6euYWGgNNZPv+kA9jE5h9EVWrf4=,iv:uEz5oqVLXcqxzSRVCxR78kDUHjly0qdYc9cQh4B3ewI=,tag:dMj8NNjELZ5IH8lwOCM2XA==,type:str]
+          http:
+            paths:
+                - path: /
+                  pathType: Prefix
+                  backend:
+                    service:
+                        name: forgejo-http
+                        port:
+                            number: 3000
+sops:
+    encrypted_regex: ^(host|hosts)$
+    lastmodified: "2026-12-20T15:38:09Z"
+    mac: ENC[AES256_GCM,data:TE0sfIV4R0Kgmay9SygkQxdapKcX+7xaYAkyhTlxp1qxH25PcVReijiM1hVZ5yqx+fkDSkJ7OZcXiBeq4ZLTnjYa6q+z7n/UAU4sH3YRPFctfGV++IXmot/lQiVUrceWo/78/hQpvhRnRXLjU+9oUqZBRzHIJm7LUpnoikUGNYU=,iv:XNBsJGlS46/FIvMFhfuAdkydGO59h7H7RhLK5N547Uo=,tag:fqFV+sBL+Uo7/SVcBLXO8g==,type:str]
+    pgp:
+        - created_at: "2026-12-20T15:38:09Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdAqI7buPcZj+/9STq56sJgY91ntHw0QDIBFBCYlgL73U8g
+            Sa0sXgr+qC0X9QmBV5wocQ60GUEDQOu2Agu27wGIaqXSWAHOZslxBAsJuZ9YCdVK
+            JfXElDoqT1C/rkJXJZIf7z5T7rAh50GeEk7gCEEh9f2/18+5kr8fytNPrgzGuNHs
+            O/ZbWk8B1+bHlX5boySxSD69RpkYAIxTgck=
+            =zXKk
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    version: 3.13.3

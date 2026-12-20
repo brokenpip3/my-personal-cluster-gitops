@@ -1,0 +1,58 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: forgejo
+  namespace: forgejo
+spec:
+  interval: 15m
+  chartRef:
+    kind: OCIRepository
+    name: forgejo
+  install:
+    remediation:
+      retries: 5
+  values:
+    fullnameOverride: forgejo
+    persistence:
+      storageClass: local
+      size: 5Gi
+    service:
+      ssh:
+        port: 4444
+        hostPort: 4444
+    gitea:
+      admin:
+        existingSecret: forgejo-admin
+        passwordMode: initialOnlyNoReset
+      config:
+        database:
+          DB_TYPE: postgres
+          HOST: forgejo-db:5432
+          NAME: forgejo
+          USER: forgejo
+          SSL_MODE: require
+        server:
+          DISABLE_SSH: false
+          START_SSH_SERVER: true
+          SSH_PORT: 4444
+          SSH_LISTEN_PORT: 4444
+        actions:
+          ENABLED: false
+        service:
+          DISABLE_REGISTRATION: true
+      additionalConfigFromEnvs:
+        - name: FORGEJO__DATABASE__PASSWD
+          valueFrom:
+            secretKeyRef:
+              name: forgejo.forgejo-db.credentials.postgresql.acid.zalan.do
+              key: password
+        - name: FORGEJO__SERVER__ROOT_URL
+          valueFrom:
+            secretKeyRef:
+              name: forgejo-admin
+              key: root-url
+        - name: FORGEJO__SERVER__SSH_DOMAIN
+          valueFrom:
+            secretKeyRef:
+              name: forgejo-ssh
+              key: domain

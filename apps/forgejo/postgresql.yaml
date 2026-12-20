@@ -1,0 +1,18 @@
+apiVersion: acid.zalan.do/v1
+kind: postgresql
+metadata:
+  name: forgejo-db
+  namespace: forgejo
+spec:
+  teamId: forgejo
+  numberOfInstances: 1
+  postgresql:
+    version: "17"
+  databases:
+    forgejo: forgejo
+  users:
+    forgejo: []
+  volume:
+    size: 5Gi
+    storageClass: local
+  enableLogicalBackup: true
