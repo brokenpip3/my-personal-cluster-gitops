@@ -30,6 +30,11 @@ spec:
         - containerPort: 6060
           name: http
           protocol: TCP
+        startupProbe:
+          tcpSocket:
+            port: http
+          periodSeconds: 30
+          failureThreshold: 3
         livenessProbe:
           tcpSocket:
             port: http
