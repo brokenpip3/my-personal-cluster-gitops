@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: rustfs-tss-backup
+    namespace: rustfs
+type: Opaque
+stringData:
+    accesskey: ENC[AES256_GCM,data:jo6GSLgQ73EKrKVjpDtXVs9FO6y64gUanuA=,iv:DRPsaIet1F347HGqnptF6G+XY4M2NuL8PVmldT5m4sY=,tag:phqGTZNCKzdAerUyCpyTUQ==,type:str]
+    secretkey: ENC[AES256_GCM,data:B1dU9Ffrm4A7fec6t37LlJTqw4hRb7Q2GlnlVPhKI+CPNJEmsKWKSnN3Jsp33MKS,iv:Od4M9Qz8//HFnlDNBmukZGtD2YvNmiwX/xhupoTO9AM=,tag:FG7O/GAK/1iQks0Hni3emw==,type:str]
+sops:
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-21T22:45:42Z"
+    mac: ENC[AES256_GCM,data:hmgG94Ozx0lLZ2W0BcQOe7cb4UY9r5J2kYIHTy1qP2R+BMP6EQ/iT6KWkwYCu+Nj7h67JnxNMh7ei57whN+1ByQbLm1vVzhVLNKV94tdNtqdCZ/ihts9DrrvviBeNl5vWJWiZYJEeMK5Jo2vdeH2acVllgH5Ny4Uf6x+9Rod6Dw=,iv:CUWOQEmOVu7vld+fEF9LJ3UV3hrykiSRW2bcpOQujOo=,tag:Dbyd/oc8+A6CvONR4FwdlA==,type:str]
+    pgp:
+        - created_at: "2026-12-21T22:45:42Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdA3SCLbC1QCj0kbK24D+Msb80XoZlo4LiBFIUID6ztWDsg
+            6kBcSmLLvMo1LdFvm1Qr8lDl4v0j/nF56ji4wFIBVPjSVgGoqNJxAQ/MSUkw6eKB
+            trPLM09SS1QqUjpX5RomAzooy5RB5g/wmh9j7DNU4WvBwSoEBBTq8WgYD1+LF9zT
+            Y75pk7O+VcbLgkLZbB3xrMhgJFNpiBao
+            =wmvZ
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    version: 3.13.3

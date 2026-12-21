@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: rustfs-bowling-backup
+    namespace: rustfs
+type: Opaque
+stringData:
+    accesskey: ENC[AES256_GCM,data:tUFpeAkF82kFMOxAmk3xXJrqGO66fJSpCiw=,iv:+cPyfc4yEZX33Us38kEuJ4exqQOY4RQ53hPQVKPKQrE=,tag:5g/Fk8bQYHFfoF7PFFpZQw==,type:str]
+    secretkey: ENC[AES256_GCM,data:GvjMKJv+cNX7CgkosCr+5wkmlLO4BIqJDBYQDj7f1mej/VhTg72NESpzq3ljW91Q,iv:gnD1LsHxw6tGgSpnvxsLrQdX9qlw2zMDqLsLXC5Xa5A=,tag:nErupwjfKt18yA9Z2Scgwg==,type:str]
+sops:
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-21T22:45:42Z"
+    mac: ENC[AES256_GCM,data:86sCVsRF9kEqMRN8n9/QXtbPKLxXXk+qKG7loceadqo2/y4pkGlW/U+JdKU3naqwZ+h9KI+BLjwGk42wLUuW+3xY/84HcfuKGAxCiqVhquQ+40GWlTdoavt9KiLB658mqUFnBx1Ey7sGzeuDXZgOPZR1yqAHlJfE1+yd1sv97Lw=,iv:VNKKYZAVNCPox78xqHOPiIyCtQGFmvNhAD684Cy5zJc=,tag:rcvCi3pL5IHgYdojPymxRA==,type:str]
+    pgp:
+        - created_at: "2026-12-21T22:45:42Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdAteiNK1vQA1HOIIx1DYfyksP9GAg0LDF2SoSvbBjQxicg
+            SUUmt1bEbau4nmIGfsfpyZZ5DDRObffSq7ctxuMTgmTSWAH/rIwfO4jNCcyejRai
+            E9LceOzJ608ed1q9f84gHP89gqKOxB/nkjxWlJDk5egSp4+6T+QVXpBlPQidesCP
+            DFekigBps56+JAXjLUtNNEiNKyQxGL6Apgg=
+            =b//0
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    version: 3.13.3

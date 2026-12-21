@@ -38,6 +38,42 @@ spec:
               prefix: mariadb/grimmory/
             expiration:
               days: 14
+    - name: bowling-backup
+      anonymous: Private
+      deletionPolicy: Retain
+      lifecycle:
+        state: Present
+        rules:
+          - id: expire-backups
+            status: Enabled
+            filter:
+              prefix: ""
+            expiration:
+              days: 14
+    - name: tss-backup
+      anonymous: Private
+      deletionPolicy: Retain
+      lifecycle:
+        state: Present
+        rules:
+          - id: expire-backups
+            status: Enabled
+            filter:
+              prefix: ""
+            expiration:
+              days: 14
+    - name: lotb-backup
+      anonymous: Private
+      deletionPolicy: Retain
+      lifecycle:
+        state: Present
+        rules:
+          - id: expire-backups
+            status: Enabled
+            filter:
+              prefix: ""
+            expiration:
+              days: 14
   policies:
     - name: pulumi
       deletionPolicy: Retain
@@ -57,6 +93,24 @@ spec:
         configMapKeyRef:
           name: rustfs-grimmory-backup-policy
           key: grimmory-backup.json
+    - name: bowling-backup
+      deletionPolicy: Retain
+      document:
+        configMapKeyRef:
+          name: rustfs-bowling-backup-policy
+          key: bowling-backup.json
+    - name: tss-backup
+      deletionPolicy: Retain
+      document:
+        configMapKeyRef:
+          name: rustfs-tss-backup-policy
+          key: tss-backup.json
+    - name: lotb-backup
+      deletionPolicy: Retain
+      document:
+        configMapKeyRef:
+          name: rustfs-lotb-backup-policy
+          key: lotb-backup.json
   users:
     - name: pulumi
       credsSecret:
@@ -75,4 +129,22 @@ spec:
         name: rustfs-grimmory-backup
       policies:
         - grimmory-backup
+      deletionPolicy: Retain
+    - name: bowling-backup
+      credsSecret:
+        name: rustfs-bowling-backup
+      policies:
+        - bowling-backup
+      deletionPolicy: Retain
+    - name: tss-backup
+      credsSecret:
+        name: rustfs-tss-backup
+      policies:
+        - tss-backup
+      deletionPolicy: Retain
+    - name: lotb-backup
+      credsSecret:
+        name: rustfs-lotb-backup
+      policies:
+        - lotb-backup
       deletionPolicy: Retain

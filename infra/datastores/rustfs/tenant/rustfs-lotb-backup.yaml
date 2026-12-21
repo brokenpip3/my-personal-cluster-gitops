@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: rustfs-lotb-backup
+    namespace: rustfs
+type: Opaque
+stringData:
+    accesskey: ENC[AES256_GCM,data:jW6mzUSn+JT/6MRslyqtOzFFIvkehc64uDI=,iv:4OYcWlKdk7XyYAEOlis6lrWWx9Z/ro3C4P/PMAjTpM8=,tag:yID3YQ0A5jiQ7uoyjizN+A==,type:str]
+    secretkey: ENC[AES256_GCM,data:XmPLJqUEkx27Gb9Shg1IXe9AH2G6o8CbTWd7lrvsgjZqnC4JX8maIV3t7wqPWCBo,iv:kAsL2c63686PmHhXHUhwVgNVfsIyj92yYs9zSNKXIzE=,tag:9H9h9YLay3CEy5x0Sq7Atw==,type:str]
+sops:
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-21T22:45:42Z"
+    mac: ENC[AES256_GCM,data:mmPYzGpKfY7+KfElSVoz4NpUeGj78VHxFuN/YdeYQq4Q8M/Dh5Xg3YSe9O50MivwhdyXxlgET9Qb35urURV1vkmnbUn5ueanvKx5YcarrUJVaPwq5t55FvKwwHjGWznZR97isM9W9CrXwp0PQ3YnwIzEiBfXE5+tfeDeu7y5noc=,iv:F/msAegyedKioVN3mmexqvWpiDbapZy1isAjCb9O7iI=,tag:WQH97xbui7VzMpK6UMkRaQ==,type:str]
+    pgp:
+        - created_at: "2026-12-21T22:45:42Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdALSkBEVy2xJgQB2Y47Blovqt5sP3JL2cHjMcm6sKvNn0g
+            V9BmFkGWSLWBO00J2nf5lswNiEMQHLO2Jn8abFj8w0fSVgFsO32lyysN1lwbjtxu
+            ceEKCsD4uD/BE88JvnpjvaGRXLm6et6dB/zCWEUXniLfBUrp4jGkPgYKdcL9BJZn
+            dABFcoxUYgHBk7mHWZiIM1MYyo60ANfJ
+            =69tA
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    version: 3.13.3

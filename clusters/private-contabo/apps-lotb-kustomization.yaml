@@ -18,17 +18,9 @@ spec:
     - name: infra-storage
     - name: infra-ingress-controller
     - name: infra-certmanager
+    - name: infra-rustfs-tenant
   healthChecks:
     - apiVersion: apps/v1
       kind: Deployment
       name: lotb
       namespace: lotb
-  patches:
-    - patch: |
-        apiVersion: batch/v1
-        kind: CronJob
-        metadata:
-          name: lotb-backup
-          namespace: lotb
-        spec:
-          suspend: true

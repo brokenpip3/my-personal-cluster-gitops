@@ -18,17 +18,9 @@ spec:
     - name: infra-storage
     - name: infra-ingress-controller
     - name: infra-certmanager
+    - name: infra-rustfs-tenant
   healthChecks:
     - apiVersion: apps/v1
       kind: Deployment
       name: tss
       namespace: tss
-  patches:
-    - patch: |
-        apiVersion: batch/v1
-        kind: CronJob
-        metadata:
-          name: tss-backup
-          namespace: tss
-        spec:
-          suspend: true
