@@ -21,3 +21,6 @@ resources:
   - apps-jenkins-kustomization.yaml
   - cicd-kustomization.yaml
   - apps-foundryvtt-kustomization.yaml
+  - apps-bowlingmania-kustomization.yaml
+  - apps-tss-kustomization.yaml
+  - apps-lotb-kustomization.yaml
