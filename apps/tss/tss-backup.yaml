@@ -59,7 +59,6 @@ spec:
             volumeMounts:
             - name: data
               mountPath: /var/lib/taskchampion-sync-server/data
-              readOnly: true
             - name: backup
               mountPath: /backup
           containers:
@@ -104,6 +103,5 @@ spec:
           - name: data
             persistentVolumeClaim:
               claimName: tss-data
-              readOnly: true
           - name: backup
             emptyDir: {}
