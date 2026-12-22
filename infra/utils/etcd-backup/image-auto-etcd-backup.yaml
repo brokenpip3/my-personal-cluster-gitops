@@ -5,7 +5,7 @@ metadata:
   name: image-repo-etcd
   namespace: flux-system
 spec:
-  image: gcr.io/etcd-development/etcd
+  image: registry.k8s.io/etcd
   interval: 100m0s
   accessFrom:
     namespaceSelectors:
@@ -19,9 +19,11 @@ metadata:
 spec:
   imageRepositoryRef:
     name: image-repo-etcd
+  filterTags:
+    pattern: '^3\.7\.[0-9]+(-[0-9]+)?$'
   policy:
     semver:
-      range: '~v3.5.x'
+      range: '>=3.7.0-0 <3.8.0-0'
 ---
 apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImageUpdateAutomation

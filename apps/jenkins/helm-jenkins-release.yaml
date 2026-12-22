@@ -12,8 +12,10 @@ spec:
       namespace: cert-manager
     upgrade:
       crds: CreateReplace
+      disableWait: true
     install:
       crds: CreateReplace
+      disableWait: true
     chart:
         spec:
             chart: chart/jenkins-operator

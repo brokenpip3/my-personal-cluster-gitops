@@ -24,3 +24,4 @@ resources:
   - apps-bowlingmania-kustomization.yaml
   - apps-tss-kustomization.yaml
   - apps-lotb-kustomization.yaml
+  - infra-utils-kustomization.yaml
