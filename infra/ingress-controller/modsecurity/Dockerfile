@@ -7,7 +7,7 @@ RUN nginx -v 2>&1 | sed -n 's/^nginx version: nginx\///p' > /tmp/nginx-version \
     && grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' /tmp/nginx-version
 FROM ${BUILDER} AS build
 # renovate: datasource=github-tags depName=owasp-modsecurity/ModSecurity-nginx
-ARG CONNECTOR_VERSION=v1.0.4
+ARG CONNECTOR_VERSION=v1.0.6
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential ca-certificates curl libmodsecurity-dev libpcre2-dev zlib1g-dev
 WORKDIR /src
