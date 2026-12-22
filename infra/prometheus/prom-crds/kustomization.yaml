@@ -12,3 +12,5 @@ resources:
 - rules-postgres.yaml
 - rules-flux-system.yaml
 #- servicemonitor-tekton.yaml
+- servicemonitor-cert-manager.yaml
+- podmonitor-nginx-ingress.yaml
