@@ -19,16 +19,6 @@ spec:
     - name: infra-datastore-postgres-operator
     - name: infra-ingress-controller
     - name: infra-certmanager
-  patches:
-    - patch: |
-        apiVersion: acid.zalan.do/v1
-        kind: postgresql
-        metadata:
-          name: authentik-authentik
-          namespace: authentik
-        spec:
-          postgresql:
-            version: "17"
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease

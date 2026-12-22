@@ -82,5 +82,5 @@ spec:
     prometheus:
       create: true
       serviceMonitor:
-        create: true
+        create: false
 ...

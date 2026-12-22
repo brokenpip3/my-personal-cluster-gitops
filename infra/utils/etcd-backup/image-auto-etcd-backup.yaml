@@ -44,25 +44,11 @@ spec:
         email: fluxbot-brokenpip3@users.noreply.github.com
         name: flux
       messageTemplate: |
-        Automated image update by Flux
+        Automated etcd backup image update
 
-        Automation name: {{ .AutomationObject }}
-
-        Files:
-        {{ range $filename, $_ := .Updated.Files -}}
-        - {{ $filename }}
+        {{ range .Changed.Changes -}}
+        {{ .OldValue }} -> {{ .NewValue }}
         {{ end -}}
-
-        Objects:
-        {{ range $resource, $_ := .Updated.Objects -}}
-        - {{ $resource.Kind }} {{ $resource.Name }}
-        {{ end -}}
-
-        Images:
-        {{ range .Updated.Images -}}
-        - {{.}}
-        {{ end -}}
-
     push:
       branch: images-update
   update:

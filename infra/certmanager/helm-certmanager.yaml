@@ -26,14 +26,15 @@ spec:
     chart:
         spec:
             chart: cert-manager
-            version: '>=1.5.4 <1.6.0'
+            version: v1.21.3
             sourceRef:
                 kind: HelmRepository
                 name: jetstack
                 namespace: flux-system
             interval: 10m
     values:
-        installCRDs: true
+        crds:
+            enabled: true
         resources:
             requests:
                 cpu: 200m
@@ -41,5 +42,5 @@ spec:
         prometheus:
             enabled: true
             servicemonitor:
-              enabled: true
+              enabled: false
 ...

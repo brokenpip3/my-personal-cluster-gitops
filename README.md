@@ -24,7 +24,7 @@ This is my "fleet" repo that describe my entire k8s cluster, made with :heart: u
 ### Datastores Operator
 
 * [zalando-postgres-operator](infra/datastores/postgres-zalando-operator.yaml)
-* [minio](apps/minio)
+* [RustFS](infra/datastores/rustfs)
 
 ### Prometheus CRDs
 
@@ -38,7 +38,7 @@ This is my "fleet" repo that describe my entire k8s cluster, made with :heart: u
 ### Apps
 
 * [Authentik](apps/authentik)
-* [Gitea](apps/gitea)
+* [Forgejo](apps/forgejo)
 * [Falco](apps/falco)
 * [Grimmory](apps/grimmory)
 * [Jenkins](apps/jenkins)

@@ -9,7 +9,7 @@ spec:
   sourceRef:
     kind: GitRepository
     name: flux-system
-  path: ./clusters/private-contabo/overlays/cert-manager
+  path: ./infra/certmanager
   prune: true
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
