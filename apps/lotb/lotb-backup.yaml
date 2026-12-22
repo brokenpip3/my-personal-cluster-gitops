@@ -64,7 +64,7 @@ spec:
               mountPath: /backup
           containers:
           - name: upload
-            image: docker.io/amazon/aws-cli:2.44.5
+            image: docker.io/amazon/aws-cli:2.44.7
             command: ["/bin/sh", "-c"]
             args:
             - |
