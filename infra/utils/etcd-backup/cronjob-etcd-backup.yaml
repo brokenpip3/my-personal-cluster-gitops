@@ -14,7 +14,7 @@ spec:
           automountServiceAccountToken: false
           containers:
           - name: backup
-            image: registry.k8s.io/etcd:3.7.0-0 # {"$imagepolicy": "flux-system:image-policy-etcd"}
+            image: registry.k8s.io/etcd:3.7.5-0 # {"$imagepolicy": "flux-system:image-policy-etcd"}
             command: ["etcdctl"]
             args:
             - --endpoints=https://127.0.0.1:2379
