@@ -28,7 +28,7 @@ spec:
   chart:
     spec:
       chart: kube-prometheus-stack
-      version: "94.x"
+      version: "96.x"
       sourceRef:
         kind: HelmRepository
         name: prometheus-community
