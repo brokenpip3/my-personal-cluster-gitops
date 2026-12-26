@@ -1,0 +1,29 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+    name: private-external-repo-1
+    namespace: flux-system
+spec:
+    interval: 10m
+    url: ENC[AES256_GCM,data:qPeRg4Psj4CSrn4CBOjxodQ+5wEuvOmu6/0mQVhgpcmnvtx4HkR4VknjKoxsEgg=,iv:PBZ/xEjR5CvEHLGu07gZ+GpajaZoeXUYBhg9pp8z5mc=,tag:oLgbUhLt1fQDH4JSiy19Xg==,type:str]
+    ref:
+        branch: main
+    secretRef:
+        name: external-app-ssh
+sops:
+    lastmodified: "2026-12-26T10:09:43Z"
+    mac: ENC[AES256_GCM,data:sBvgjN+Fc/OfnM5AL9TE1XnfRhjZFgsEnSc5xBkK/xlLJbyWJeiadoXV8FMx1mq8Px36ooezxzCAk8DvriW8nBEZLt53vY40lKtcHAEWbLBOcJ0oDRiHYW80COmwrTEzbCU5I5l/paC981YXdd6xkKc50wkTaZpaTdYMnLeOc9E=,iv:Ybutgfd+lfjFJZoyCIbQqMqXGyUnbWgpZldGH2M3fdk=,tag:/CdbeHCaYA3xiPgFmvNBXA==,type:str]
+    pgp:
+        - created_at: "2026-12-26T10:09:42Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hE4D5rgtDtY4tbESAQdAqTSRwVNwoWGWBwQv6EyXDOdhkShTZIWbzgHjNmJqH2Qg
+            /QmpS49ywFY2pBIh1E1Rx/kgzMVVUhir/7wPVgCWbejSVgHNu02NKxujPizr98w1
+            VE8OwWAz2I8FTFKzNEr1DtXwgjThDRWqQ/2k2qG17PP00I85xB1aQ5iopsy4SsPO
+            5O1mzHrCpeWWoZg6U2URlg9xZZeppE3w
+            =LrY0
+            -----END PGP MESSAGE-----
+          fp: 4BC1661314DF3F20B10F9CADB5D65A311421364D
+    encrypted_regex: ^url$
+    version: 3.11.0

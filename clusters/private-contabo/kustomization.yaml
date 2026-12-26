@@ -25,3 +25,4 @@ resources:
   - apps-tss-kustomization.yaml
   - apps-lotb-kustomization.yaml
   - infra-utils-kustomization.yaml
+  - private-external-repo-1/source-kustomization.yaml
