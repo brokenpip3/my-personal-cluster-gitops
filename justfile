@@ -27,7 +27,7 @@ tests:
 
 validate:
     # Validate flux and k8s resources
-    util_repo_my_cluster_gitops_validate
+    bash scripts/github/validate.sh
 
 outdated:
     # Check latest helm charts
